@@ -108,9 +108,10 @@ button:hover {
   box-shadow: 0 0 12px rgba(0, 245, 212, 0.4);
 }
 
-#choice-1-btn,
-#choice-2-btn {
+#button-group button {
   flex: 1;
+  min-width: 0;
+  padding: 10px 8px;
 }
 
 .hidden {
