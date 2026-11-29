@@ -1,3 +1,4 @@
+// TODO: Center text in choice buttons.
 // Game loop won't start until all scripts and other assets are loaded.
 window.addEventListener('load', function () {
 	let cookies = document.cookie.split("&");

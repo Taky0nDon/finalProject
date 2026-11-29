@@ -51,31 +51,10 @@ function resetEventListener(element) {
 	element.removeEventListener("click", makeChoice); 
 }
 
-function choseEye() {
-	console.log("eye");
-}
-
-function choseQuestionMark() {
-	console.log("?");
-}
-
-function choseSkull() {
-	console.log("skull");
-}
-
-function choseSpiral() {
-	console.log(`DEBUG: spiral`);
-	changeScene(rooms.spiralStart);
-}
-
 function inspectGlitch() {
 }
 
-function keepRunning() {
-	// Remove spiral key (can't travel down same path twice)
-	delete symbols.spiral;
-	// Update branches property
-	rooms.spiralRun.branches = symbols;
-	console.log(`DEBUG: spiral run`);
-	changeScene(rooms.spiralRun);
+function updateSymbols(symbolToRemove) {
+	delete symbols[symbolToRemove];
+	rooms.backToChamber.branches = symbols;
 }
