@@ -1,3 +1,11 @@
+function addToHistory(element) {
+	let historyCopy = element.cloneNode(deep=true);
+	let idNum = player.history.length + 1;
+	historyCopy.id = `${element.id}-history-${idNum}`;
+	historyCopy.childNodes.forEach((e) => e.id = `${e.id}-history-${idNum}`);
+	player.history.push(historyCopy);
+}
+
 function createButton(idNum) {
 	newButton = document.createElement("button");
 	newButton.type = "button"
