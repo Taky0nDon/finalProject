@@ -3,12 +3,14 @@ function addToHistory(element, room) {
 	// Copy nodes and give them unique IDs before adding to history
 	let historyCopy = element.cloneNode(deep=true);
 	let idNum = player.history.length + 1;
-	if (room.longText) {
-		console.log("DEBUG: long text detected");
-		let textNode = historyCopy.getElementById(story-text);
-	}
+	let sceneText = room.longText ? room.text.join(" ") : room.text;
 	historyCopy.id = `${element.id}-history-${idNum}`;
-	historyCopy.childNodes.forEach((e) => e.id = `${e.id}-history-${idNum}`);
+	historyCopy.childNodes.forEach((e) => {
+		e.id = `${e.id}-history-${idNum}`;
+		if (e.id.startsWith("story-text")) {
+			e.textContent = sceneText;
+		}
+	});
 	player.history.push(historyCopy);
 }
 
