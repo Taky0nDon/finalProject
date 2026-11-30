@@ -105,6 +105,121 @@ const rooms = {
 		branches: {
 		},
 	},
+
+	skullStart: {
+    	title: "The Dark Hallway",
+    	text: "You find yourself in a dark hallway. Shadows stretch along the damp stone walls, and a faint, rhythmic throbbing echoes from somewhere ahead.",
+    	pStatus: "Uneasy",
+    	sanityChange: -5,
+    	branches: {
+      	keepWalking: [
+        	"Keep walking",
+        () => changeScene(rooms.skullWalk)
+      ],
+      	turnAround: [
+        	"Turn around",
+        () => changeScene(rooms.skullTurn)
+      ]
+    }
+  },
+  skullTurn: {
+    title: "Dead End",
+    text: "You turn around only to find a dead end. Solid stone blocks the path you just walked through—there is nowhere to go but forward.",
+    pStatus: "Trapped",
+    sanityChange: -5,
+    branches: {
+      goBack: [
+        "Go back",
+        () => changeScene(rooms.skullStart)
+      ]
+    }
+  },
+  skullWalk: {
+    title: "The Bone Relic",
+    text: "You spot a skull lying on the ground in the middle of the corridor. Its empty sockets faintly glow with a pale, unnatural light.",
+    pStatus: "Cautious",
+    sanityChange: -5,
+    branches: {
+      pickUp: [
+        "Pick up the skull",
+        () => changeScene(rooms.skullPickUp)
+      ],
+      leaveAlone: [
+        "Leave it alone",
+        () => changeScene(rooms.skullLeave)
+      ]
+    }
+  },
+  skullLeave: {
+    title: "Shifting Shadows",
+    text: "You continue down the hallway, leaving the skull behind. Suddenly, the shadows lengthen and begin closing in around you.",
+    pStatus: "Panicked",
+    sanityChange: -10,
+    branches: {
+      runBack: [
+        "Run back",
+        () => changeScene(rooms.backToChamber)
+      ]
+    }
+  },
+  skullPickUp: {
+    title: "Whispers in the Dark",
+    text: "As your hands touch the cold bone, you hear voices whispering from inside the skull. They seem to be calling out to you.",
+    pStatus: "Spooked",
+    sanityChange: -10,
+    branches: {
+      listenClosely: [
+        "Listen closely",
+        () => changeScene(rooms.skullListen)
+      ],
+      ignoreVoices: [
+        "Ignore the voices",
+        () => changeScene(rooms.skullIgnore)
+      ]
+    }
+  },
+  skullIgnore: {
+    title: "A Sudden Chill",
+    text: "You try to block out the murmurs and feel a sudden, freezing chill run down your spine as the whispers fade into static.",
+    pStatus: "Shivering",
+    sanityChange: -10,
+    branches: {
+      keepWalking: [
+        "Keep walking",
+        () => changeScene(rooms.skullWalk)
+      ]
+    }
+  },
+  skullListen: {
+    title: "The Hidden Door",
+    text: "You focus on the faint murmurs. The voices guide you to a hidden door etched seamlessly into the stone wall, pulsing with energy.",
+    pStatus: "Intrigued",
+    sanityChange: -5,
+    branches: {
+      enterDoor: [
+        "Enter the door",
+        () => {
+          collectShard("Skull Shard");
+          changeScene(rooms.skullDoor);
+        }
+      ]
+    }
+  },
+  skullDoor: {
+    title: "Shard Acquired",
+    text: "As you step through the hidden door, a jagged Skull Shard materializes in your hand before the room dissolves back into the main chamber.",
+    pStatus: "Empowered",
+    sanityChange: 10,
+    branches: {
+      returnChamber: [
+        "Step into the chamber",
+        () => {
+          updateSymbols("skull");
+          changeScene(rooms.backToChamber);
+        }
+      ]
+    }
+  },
 	spiralStart: {
 		title: "The Endless Hallway",
 		text: "You ran. And ran. And ran. The jagged, damp stones never changed. Wait, what was that? You retrace your steps, not sure if you even saw anything. Maybe that's for the best, you think, just before a stone in the center of your field of vision... flickers?",
@@ -135,15 +250,17 @@ const rooms = {
 		},
 	},
 	spiralTerm: {
-// TODO: Player should receive a shard at this screen. (javon)
+
 		title: "ada@timebunker:$",
 		text: "The disembodied terminal interface hovers in front of you. Characters appear, randomly at first, but soon you realize you can control them. Whatever you think appears, and you can run your commands by blinking. Which command do you run?",
 		pStatus: "Wishing whoever maintained this terminal had installed tldr",
 		branches: {
 			readLogs: ["cat /var/log/*", () => {
+				collectShard("Spiral Shard");
 				changeScene(rooms.spiralReadLogs);
 			}],
 			enterRoot: ["su root", () => {
+				collectShard("Spiral Shard");
 				changeScene(rooms.spiralEnterRoot);
 			}]
 		}
@@ -161,6 +278,19 @@ const rooms = {
 			}]
 		}
 	},
+  spiralReadLogs: {
+    	title: "ERROR!",
+   	 	text: "You were never the player. System wiped.",
+    	pStatus: "Deallocated",
+    	branches: {
+      	b: [
+        "The end.",
+        () => {
+          showSummary("Lose - System Wiped");
+        }
+      ],
+    }
+  },
 	spiralReadLogs: {
 		title: "ERROR!",
 		text: "You were never the player. System wiped.",
@@ -173,13 +303,18 @@ const rooms = {
 		}
 	},
 	spiralPortal: {
-		title: "Everything Changed But Nothing Is Different",
-		text: "You come out of the portal back into your room. Demiurge.exe is gone. There's a note taped to your monitor in eerily perfect hand writing. It reads: 'gg. Touch some grass for me.'",
-		pStatus: "Derealized",
-		branches: {
-			stats: ["Show stats", () => changeScene(rooms.summary)]
-		}
-	},
+ 		title: "Everything Changed But Nothing Is Different",
+    	text: "You come out of the portal back into your room. Demiurge.exe is gone. There's a note taped to your monitor in eerily perfect hand writing. It reads: 'gg. Touch some grass for me.'",
+    	pStatus: "Derealized",
+    	branches: {
+      	stats: [
+        "Show stats",
+        () => {
+          showSummary("Win - Escaped the Simulation");
+        }
+      ]
+    }
+  },
 	spiralDelete: {
 		title: "CRITICAL ERROR!",
 // TODO: Do that thing where you have all the overlapping unicodes to garble the text
@@ -191,13 +326,5 @@ const rooms = {
 				changeScene(rooms.backToChamber);
 			}]
 		}
-	},
-	skullStart: {
-		title: "",
-		text: "",
-		pStatus: "",
-		branches: {
-		},
-	},
+	}
 }
-
