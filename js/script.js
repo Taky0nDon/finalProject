@@ -61,18 +61,34 @@ function startGame() {
 
 // instead of separate arguments for btn text and branches bool, pass obj?
 function changeScene(room) {
-	choiceBtnArr.splice(0, choiceBtnArr.length, ...choiceBtnArr.filter((e) => e !== undefined));
-	// TODO: Should I just create new buttons every time instead
-	// of trying to manage event listeners?
-	sceneTitleEl.innerText = room.title;
-	storyTextEl.innerText = room.text;
-	playerStatusEl.innerText = room.pStatus;
+	let longTextIdx = 0;
+	sceneTitleEl.textContent = room.title;
+	storyTextEl.textContent = room.longText ? room.text[longTextIdx++] : room.text;
+	playerStatusEl.textContent = room.pStatus;
 
+
+	if (room.longText) {
+		let promptMoreText = document.createElement("span");
+		promptMoreText.textContent = "Press SPACE to continue";
+		storyContainer.appendChild(promptMoreText);
+		document.addEventListener("keydown",
+			function continueText(event) {
+				if (event.key !== " ") return;
+				storyTextEl.textContent = room.text[longTextIdx++];
+				if (longTextIdx >= room.text.length) {
+					promptMoreText.remove();
+					document.removeEventListener("keydown", continueText);
+				}
+			}
+		);
+	}
+
+	console.log(`DEBUG: Adding to history...`);
+	addToHistory(storyContainer);
 	let choices = [];
 	deleteChoiceButtons(choiceBtnArr);
 	// Add event listeners to the buttons so we know how to proceed
 	if (room.branches) {
-		// DEBUG
 		for (let branch in room.branches){
 			console.log(Object.keys(room.branches[branch]));
 			console.log(Object.values(room.branches[branch]));
@@ -88,6 +104,11 @@ function changeScene(room) {
 			choiceBtnArr.push(newButton);
 			document.getElementById("button-group").appendChild(newButton);
 		}
+
+		choiceBtnArr.forEach(function getChoice(el, idx) {
+			console.log(`DEBUG: ${idx}`);
+			el.addEventListener("click", choices[idx]);
+		})
 	}
 	
 	choiceBtnArr.forEach(function getChoice(el) {
@@ -98,11 +119,4 @@ function changeScene(room) {
 
 	showChoiceButtons(choiceBtnArr);
 }
-
-/*
-				changeScene("You thought this was a game?",
-					"The computer exploded violently. All that was left was an unpleasant smell.",
-					"Current status: crispy",
-					false)
-*/
 
