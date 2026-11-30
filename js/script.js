@@ -37,10 +37,11 @@ const storyTextEl = document.getElementById(storyTextId);
 const playerStatusEl = document.getElementById(playerStatusId);
 const formEl = document.forms[0];
 
-// Create player object
+// Declare player so it has global scope
 const player = new Player();
 
 function startGame() {
+	// Name not being saved.
 	player.name = document.getElementById("player-name").value;
 	player.gender = document.getElementById("player-gender").value;
 	if (!document.cookie) {
@@ -58,9 +59,15 @@ function startGame() {
 }
 
 function changeScene(room) {
-	sceneTitleEl.innerText = room.title;
-	storyTextEl.innerText = room.text;
-	playerStatusEl.innerText = room.pStatus;
+	sceneTitleEl.textContent = room.title;
+	storyTextEl.textContent = room.longText ? room.text[0] : room.text;
+	playerStatusEl.textContent = room.pStatus;
+
+	if (room.longText) {
+		let promptMoreText = document.createElement("span");
+		modal.textContent = "Press SPACE to continue";
+		document.getElementById("story-container").appendChild(modal);
+	}
 
 	let choices = [];
 	deleteChoiceButtons(choiceBtnArr);

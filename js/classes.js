@@ -11,13 +11,11 @@ class RoomManager {
 class Player {
 	constructor(name,
 		        gender,
-		        history,
-		        inventory
 		) {
 		this.name = name;
 		this.gender = gender;
-		this.history = history;
-		this.inventory = inventory;
+		this.history = [];
+		this.inventory = new Inventory();
 		this.numShards = 0;
 		this.pathsTaken = [];
 		this.cracked = 0;
@@ -27,6 +25,9 @@ class Player {
 class Inventory {
 	constructor() {
 		this.contents = [];
+	}
+	addItem(item) {
+		this.contents.push(item);
 	}
 }
 
