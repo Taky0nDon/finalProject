@@ -1,4 +1,6 @@
 function addToHistory(element) {
+	// Add currently displayered story div and child nodes to history.
+	// Copy nodes and give them unique IDs before adding to history
 	let historyCopy = element.cloneNode(deep=true);
 	let idNum = player.history.length + 1;
 	historyCopy.id = `${element.id}-history-${idNum}`;
@@ -56,9 +58,6 @@ function makeChoice(choices) {
 
 function resetEventListener(element) {
 	element.removeEventListener("click", makeChoice); 
-}
-
-function inspectGlitch() {
 }
 
 function updateSymbols(symbolToRemove) {
