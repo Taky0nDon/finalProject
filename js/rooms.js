@@ -95,7 +95,6 @@ const rooms = {
 		title: "Back to Where It All Began",
 		text: "You find yourself back in the strange room with the symbols on the walls. The only difference is now, you have one fewer from which to choose.",
 		pStatus: "Exasperated",
-		// TODO: Figure out how to alter # of symbols.
 		branches: {
 			...symbols,
 		},
@@ -110,7 +109,7 @@ const rooms = {
 		},
 	},
 	spiralTerm: {
-// TODO: Player should receive a shard at this screen.
+// TODO: Player should receive a shard at this screen. (javon)
 		title: "ada@timebunker:$",
 		text: "The disembodied terminal interface hovers in front of you. Characters appear, randomly at first, but soon you realize you can control them. Whatever you think appears, and you can run your commands by blinking. Which command do you run?",
 		pStatus: "Wishing whoever maintained this terminal had installed tldr",
@@ -142,7 +141,7 @@ const rooms = {
 		pStatus: "Deallocated",
 		branches: {
 			b: ["The end.", () => {
-// TODO: Implement summary post ending screen.
+// TODO: Implement summary post ending screen. (javon)
 					changeScene();
 			}],
 		}
