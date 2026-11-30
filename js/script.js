@@ -2,19 +2,26 @@
 // Game loop won't start until all scripts and other assets are loaded.
 window.addEventListener('load', function () {
 	let cookies = document.cookie.split("&");
+	console.log(`DEBUG: ${cookies}`);
 	for (let c of cookies) {
 		let cName, cValue;
 		[cName, cValue] = c.split("=");
+		console.log(`DEBUG: cookie name: ${cName} cookie valu: ${cValue}`);
 		// Only have to fill out form once.
 		if (cName === "userName") {
-			startGame();
+			player.name = cValue;
+		}
+		if (cName === "charGender") {
+			player.gender = cValue;
 		}
 	}
 
 	if (startBtnEl) {
-		startBtnEl.addEventListener("click",
-		function (event) {event.preventDefault; startGame();});
+		startBtnEl.addEventListener("click", function (event) {
+			event.preventDefault; startGame();
+		});
 	}
+	else startGame();
 });
 
 // Hide choice buttons until form is completed.
@@ -39,10 +46,10 @@ const formEl = document.forms[0];
 const player = new Player();
 
 function startGame() {
-	player.name = document.getElementById("player-name").value;
-	player.gender = document.getElementById("player-gender").value;
 	if (!document.cookie) {
 		document.cookie = `userName=${player.name}&charGender=${player.gender}`;
+		player.name = document.getElementById("player-name").value;
+		player.gender = document.getElementById("player-gender").value;
 	}
 	// Hide form
 	formEl.style.display = "none";
@@ -51,7 +58,6 @@ function startGame() {
 	// TODO: Make this dissolve away.
 	changeScene(rooms["titleScreen"])
 	setTimeout(changeScene, 2000, rooms[0]);
-		// Way to make this one a new line without using innerHTML?
 	
 }
 
