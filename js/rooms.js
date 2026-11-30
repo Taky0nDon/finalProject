@@ -1,3 +1,20 @@
+let collectedShards = [];
+
+function collectShard(shardName) {
+  if (!collectedShards.includes(shardName)) {
+    collectedShards.push(shardName);
+  }
+}
+function showSummary(outcome) {
+  const shardCount = collectedShards.length;
+  const shardList = shardCount > 0 ? collectedShards.join(", ") : "None";
+
+  rooms.summary.pStatus = outcome;
+  rooms.summary.text = `Outcome: ${outcome} | Shards Collected (${shardCount}/4): ${shardList}`;
+  changeScene(rooms.summary);
+}
+
+
 let symbols = {
 			eye: ["Glowing eye",
 				() => changeScene(rooms.eyeStart)
@@ -110,15 +127,17 @@ const rooms = {
 		},
 	},
 	spiralTerm: {
-// TODO: Player should receive a shard at this screen.
+
 		title: "ada@timebunker:$",
 		text: "The disembodied terminal interface hovers in front of you. Characters appear, randomly at first, but soon you realize you can control them. Whatever you think appears, and you can run your commands by blinking. Which command do you run?",
 		pStatus: "Wishing whoever maintained this terminal had installed tldr",
 		branches: {
 			readLogs: ["cat /var/log/*", () => {
+				collectShard("Spiral Shard");
 				changeScene(rooms.spiralReadLogs);
 			}],
 			enterRoot: ["su root", () => {
+				collectShard("Spiral Shard");
 				changeScene(rooms.spiralEnterRoot);
 			}]
 		}
@@ -136,25 +155,32 @@ const rooms = {
 			}]
 		}
 	},
-	spiralReadLogs: {
-		title: "ERROR!",
-		text: "You were never the player. System wiped.",
-		pStatus: "Deallocated",
-		branches: {
-			b: ["The end.", () => {
-// TODO: Implement summary post ending screen.
-					changeScene();
-			}],
-		}
-	},
+  spiralReadLogs: {
+    	title: "ERROR!",
+   	 	text: "You were never the player. System wiped.",
+    	pStatus: "Deallocated",
+    	branches: {
+      	b: [
+        "The end.",
+        () => {
+          showSummary("Lose - System Wiped");
+        }
+      ],
+    }
+  },
 	spiralPortal: {
-		title: "Everything Changed But Nothing Is Different",
-		text: "You come out of the portal back into your room. Demiurge.exe is gone. There's a note taped to your monitor in eerily perfect hand writing. It reads: 'gg. Touch some grass for me.'",
-		pStatus: "Derealized",
-		branches: {
-			stats: ["Show stats", () => changeScene(rooms.summary)]
-		}
-	},
+ 		title: "Everything Changed But Nothing Is Different",
+    	text: "You come out of the portal back into your room. Demiurge.exe is gone. There's a note taped to your monitor in eerily perfect hand writing. It reads: 'gg. Touch some grass for me.'",
+    	pStatus: "Derealized",
+    	branches: {
+      	stats: [
+        "Show stats",
+        () => {
+          showSummary("Win - Escaped the Simulation");
+        }
+      ]
+    }
+  },
 	spiralDelete: {
 		title: "CRITICAL ERROR!",
 // TODO: Do that thing where you have all the overlapping unicodes to garble the text
