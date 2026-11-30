@@ -75,11 +75,13 @@ let collectedShards = [];
 
 function updateInventoryUI() {
   const countEl = document.getElementById("shard-count");
-  const listEl = document.getElementById("inventory-list");
+  const shardListEl = document.getElementById("inventory-list-shards");
+	const itemListEl = document.getElementById("inventory-list-items");	
 
-  if (countEl && listEl) {
+  if (countEl && shardListEl) {
     countEl.textContent = collectedShards.length;
-    listEl.textContent = collectedShards.length > 0 ? collectedShards.join(", ") : "None";
+    shardListEl.textContent = collectedShards.length > 0 ? collectedShards.join(", ") : "None";
+		itemListEl.textContent = player.inventory.contents.length > 0 ? player.inventory.list.join(", ") : "None";
   }
 }
 
