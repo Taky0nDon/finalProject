@@ -80,7 +80,7 @@ function changeScene(room) {
 	}
 
 	console.log(`DEBUG: Adding to history...`);
-	addToHistory(storyContainer);
+	addToHistory(storyContainer, room);
 	let choices = [];
 	deleteChoiceButtons(choiceBtnArr);
 	// Add event listeners to the buttons so we know how to proceed

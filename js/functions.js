@@ -1,8 +1,12 @@
-function addToHistory(element) {
+function addToHistory(element, room) {
 	// Add currently displayered story div and child nodes to history.
 	// Copy nodes and give them unique IDs before adding to history
 	let historyCopy = element.cloneNode(deep=true);
 	let idNum = player.history.length + 1;
+	if (room.longText) {
+		console.log("DEBUG: long text detected");
+		let textNode = historyCopy.getElementById(story-text);
+	}
 	historyCopy.id = `${element.id}-history-${idNum}`;
 	historyCopy.childNodes.forEach((e) => e.id = `${e.id}-history-${idNum}`);
 	player.history.push(historyCopy);
