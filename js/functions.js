@@ -7,11 +7,9 @@ function createButton(idNum) {
 }
 
 function deleteChoiceButtons(buttonArray) {
+	// Reset button array and remove buttons from DOM.
 	buttonArray.forEach( (b) => b.remove() );
-}
-
-function showChoiceButtons(buttonArray) {
-	buttonArray.forEach( (el) => { el.style.display = "flex"; });
+	while (choiceBtnArr.length > 0) choiceBtnArr.pop();
 }
 
 function backToTitle() {
@@ -34,6 +32,7 @@ function makeChoice(choices) {
 		let currentId = `choice-${i+1}-btn`
 		if (next.value.id === currentId) {
 			console.log(`DEBUG: should be executing ${choices[i]}`)
+			// Just return it?
 			choices[i]();
 		}
 	}

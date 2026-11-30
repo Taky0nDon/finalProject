@@ -26,16 +26,21 @@ const sceneTitleId = "scene-title";
 const storyTextId = "story-text";
 const playerStatusId = "player-status";
 const formId = "player-form";
-const next = {
-	value: "",
-};
 
 // get Element objects
+const storyContainer = document.getElementById("story-container")
 const startBtnEl = document.getElementById("start-btn")
 const sceneTitleEl = document.getElementById(sceneTitleId);
 const storyTextEl = document.getElementById(storyTextId);
 const playerStatusEl = document.getElementById(playerStatusId);
 const formEl = document.forms[0];
+
+// Monitor DOM for changes and append to history.
+const historyBuilder = new MutationObserver(function (mut) {
+	console.log(`DEBUG: mutation: "${mut}"`);
+
+});
+historyBuilder.observe(storyContainer, {subtree: true, characterData: true});
 
 // Declare player so it has global scope
 const player = new Player();
@@ -59,14 +64,25 @@ function startGame() {
 }
 
 function changeScene(room) {
+	let longTextIdx = 0;
 	sceneTitleEl.textContent = room.title;
-	storyTextEl.textContent = room.longText ? room.text[0] : room.text;
+	storyTextEl.textContent = room.longText ? room.text[longTextIdx++] : room.text;
 	playerStatusEl.textContent = room.pStatus;
 
 	if (room.longText) {
 		let promptMoreText = document.createElement("span");
-		modal.textContent = "Press SPACE to continue";
-		document.getElementById("story-container").appendChild(modal);
+		promptMoreText.textContent = "Press SPACE to continue";
+		storyContainer.appendChild(promptMoreText);
+		document.addEventListener("keydown",
+			function continueText(event) {
+				if (event.key !== " ") return;
+				storyTextEl.textContent = room.text[longTextIdx++];
+				if (longTextIdx >= room.text.length) {
+					promptMoreText.remove();
+					document.removeEventListener("keydown", continueText);
+				}
+			}
+		);
 	}
 
 	let choices = [];
@@ -75,8 +91,8 @@ function changeScene(room) {
 	if (room.branches) {
 		// DEBUG
 		for (let branch in room.branches){
-			console.log(Object.keys(room.branches[branch]));
-			console.log(Object.values(room.branches[branch]));
+			console.log(`KEYS: ${Object.keys(room.branches[branch])}`);
+			console.log(`VALUES: ${Object.values(room.branches[branch])}`);
 			if (!room.branches.hasOwnProperty(branch)) continue;
 			let fn = room.branches[branch][1]
 			console.log(`DEBUG: Putting function ${fn} in choices arr`);
@@ -90,10 +106,13 @@ function changeScene(room) {
 			document.getElementById("button-group").appendChild(newButton);
 		}
 
-		choiceBtnArr.forEach(function getChoice(el) {
-			el.addEventListener("click", (event) => {
+		choiceBtnArr.forEach(function getChoice(el, idx) {
+			console.log(`DEBUG: ${idx}`);
+			el.addEventListener("click", choices[idx]);
+				/*(event) => {
 				makeChoice(choices);
 			});
+			*/
 		})
 	}
 }
