@@ -15,7 +15,7 @@ class Player {
 		this.name = name;
 		this.gender = gender;
 		this.history = [];
-		this.inventory = new Inventory;
+		this.inventory = new Inventory();
 		this.numShards = 0;
 		this.pathsTaken = [];
 		this.cracked = 0;
