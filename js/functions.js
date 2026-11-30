@@ -7,19 +7,9 @@ function createButton(idNum) {
 }
 
 function deleteChoiceButtons(buttonArray) {
+	// Reset button array and remove buttons from DOM.
 	buttonArray.forEach( (b) => b.remove() );
-}
-
-function hideChoiceButtons(buttonArray) {
-	buttonArray.forEach( (el) => { el.style.display = "none"; });
-}
-
-function showChoiceButtons(buttonArray) {
-	buttonArray.forEach( (el) => { el.style.display = "flex"; });
-}
-
-function enterChamber() {
-	changeScene(rooms.y0);
+	while (choiceBtnArr.length > 0) choiceBtnArr.pop();
 }
 
 function backToTitle() {
@@ -42,16 +32,10 @@ function makeChoice(choices) {
 		let currentId = `choice-${i+1}-btn`
 		if (next.value.id === currentId) {
 			console.log(`DEBUG: should be executing ${choices[i]}`)
+			// Just return it?
 			choices[i]();
 		}
 	}
-}
-
-function resetEventListener(element) {
-	element.removeEventListener("click", makeChoice); 
-}
-
-function inspectGlitch() {
 }
 
 function updateSymbols(symbolToRemove) {

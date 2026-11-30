@@ -1,4 +1,7 @@
-// TODO: Center text in choice buttons.
+// Hide choice buttons until form is completed.
+const choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
+choiceBtnArr.forEach((b) => b.style.display = "none");
+
 // Game loop won't start until all scripts and other assets are loaded.
 window.addEventListener('load', function () {
 	let cookies = document.cookie.split("&");
@@ -17,32 +20,33 @@ window.addEventListener('load', function () {
 	}
 });
 
-// Hide choice buttons until form is completed.
-const choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
-choiceBtnArr.forEach((b) => b.style.display = "none");
-// TODO: Write functions for each room and control flow that way?
 const history = []; // Array to hold visited paragraph elements
 
 const sceneTitleId = "scene-title";
 const storyTextId = "story-text";
 const playerStatusId = "player-status";
 const formId = "player-form";
-const next = {
-	value: "",
-};
 
 // get Element objects
+const storyContainer = document.getElementById("story-container")
 const startBtnEl = document.getElementById("start-btn")
 const sceneTitleEl = document.getElementById(sceneTitleId);
 const storyTextEl = document.getElementById(storyTextId);
 const playerStatusEl = document.getElementById(playerStatusId);
 const formEl = document.forms[0];
 
-// Create player object
+// Monitor DOM for changes and append to history.
+const historyBuilder = new MutationObserver(function (mut) {
+	console.log(`DEBUG: mutation: "${mut}"`);
 
+});
+historyBuilder.observe(storyContainer, {subtree: true, characterData: true});
+
+// Declare player so it has global scope
 const player = new Player();
 
 function startGame() {
+	// Name not being saved.
 	player.name = document.getElementById("player-name").value;
 	player.gender = document.getElementById("player-gender").value;
 	if (!document.cookie) {
@@ -53,20 +57,33 @@ function startGame() {
 	// Show choice buttons
 	choiceBtnArr.forEach(function (el) {el.style.display = "flex";});
 	// TODO: Make this dissolve away.
-	changeScene(rooms["title"])
+	changeScene(rooms.titleScreen)
 	setTimeout(changeScene, 2000, rooms[0]);
 		// Way to make this one a new line without using innerHTML?
 	
 }
 
-// instead of separate arguments for btn text and branches bool, pass obj?
 function changeScene(room) {
-	choiceBtnArr.splice(0, choiceBtnArr.length, ...choiceBtnArr.filter((e) => e !== undefined));
-	// TODO: Should I just create new buttons every time instead
-	// of trying to manage event listeners?
-	sceneTitleEl.innerText = room.title;
-	storyTextEl.innerText = room.text;
-	playerStatusEl.innerText = room.pStatus;
+	let longTextIdx = 0;
+	sceneTitleEl.textContent = room.title;
+	storyTextEl.textContent = room.longText ? room.text[longTextIdx++] : room.text;
+	playerStatusEl.textContent = room.pStatus;
+
+	if (room.longText) {
+		let promptMoreText = document.createElement("span");
+		promptMoreText.textContent = "Press SPACE to continue";
+		storyContainer.appendChild(promptMoreText);
+		document.addEventListener("keydown",
+			function continueText(event) {
+				if (event.key !== " ") return;
+				storyTextEl.textContent = room.text[longTextIdx++];
+				if (longTextIdx >= room.text.length) {
+					promptMoreText.remove();
+					document.removeEventListener("keydown", continueText);
+				}
+			}
+		);
+	}
 
 	let choices = [];
 	deleteChoiceButtons(choiceBtnArr);
@@ -74,8 +91,8 @@ function changeScene(room) {
 	if (room.branches) {
 		// DEBUG
 		for (let branch in room.branches){
-			console.log(Object.keys(room.branches[branch]));
-			console.log(Object.values(room.branches[branch]));
+			console.log(`KEYS: ${Object.keys(room.branches[branch])}`);
+			console.log(`VALUES: ${Object.values(room.branches[branch])}`);
 			if (!room.branches.hasOwnProperty(branch)) continue;
 			let fn = room.branches[branch][1]
 			console.log(`DEBUG: Putting function ${fn} in choices arr`);
@@ -88,15 +105,16 @@ function changeScene(room) {
 			choiceBtnArr.push(newButton);
 			document.getElementById("button-group").appendChild(newButton);
 		}
-	}
-	
-	choiceBtnArr.forEach(function getChoice(el) {
-		el.addEventListener("click", (event) => {
-			makeChoice(choices);
-		});
-	})
 
-	showChoiceButtons(choiceBtnArr);
+		choiceBtnArr.forEach(function getChoice(el, idx) {
+			console.log(`DEBUG: ${idx}`);
+			el.addEventListener("click", choices[idx]);
+				/*(event) => {
+				makeChoice(choices);
+			});
+			*/
+		})
+	}
 }
 
 /*

@@ -91,6 +91,7 @@ body {
 }
 
 button {
+  justify-content: center;
   background-color: #1b222c;
   color: #00f5d4;
   border: 1px solid #00f5d4;
