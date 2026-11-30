@@ -70,3 +70,31 @@ function updateSymbols(symbolToRemove) {
 	delete symbols[symbolToRemove];
 	rooms.backToChamber.branches = symbols;
 }
+
+let collectedShards = [];
+
+function updateInventoryUI() {
+  const countEl = document.getElementById("shard-count");
+  const listEl = document.getElementById("inventory-list");
+
+  if (countEl && listEl) {
+    countEl.textContent = collectedShards.length;
+    listEl.textContent = collectedShards.length > 0 ? collectedShards.join(", ") : "None";
+  }
+}
+
+function collectShard(shardName) {
+  if (!collectedShards.includes(shardName)) {
+    collectedShards.push(shardName);
+    updateInventoryUI();
+  }
+}
+
+function showSummary(outcome) {
+  const shardCount = collectedShards.length;
+  const shardList = shardCount > 0 ? collectedShards.join(", ") : "None";
+
+  rooms.summary.pStatus = outcome;
+  rooms.summary.text = `Outcome: ${outcome} | Shards Collected (${shardCount}/4): ${shardList}`;
+  changeScene(rooms.summary);
+}
