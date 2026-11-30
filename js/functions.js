@@ -44,11 +44,10 @@ function computerExplodes() {
 
 function makeChoice(choices) {
 	console.log(`DEBUG: choices ${choices}`)
-	next.value  = event.currentTarget;
 	// TODO: delete debug print statements
 	for (let i = 0; i < choiceBtnArr.length; i++) {
 		let currentId = `choice-${i+1}-btn`
-		if (next.value.id === currentId) {
+		if (event.currentTarget.id === currentId) {
 			console.log(`DEBUG: should be executing ${choices[i]}`)
 			choices[i]();
 		}

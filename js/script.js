@@ -25,9 +25,6 @@ const sceneTitleId = "scene-title";
 const storyTextId = "story-text";
 const playerStatusId = "player-status";
 const formId = "player-form";
-const next = {
-	value: "",
-};
 
 // get Element objects
 const startBtnEl = document.getElementById("start-btn")
