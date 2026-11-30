@@ -1,3 +1,19 @@
+function addToHistory(element, room) {
+	// Add currently displayered story div and child nodes to history.
+	// Copy nodes and give them unique IDs before adding to history
+	let historyCopy = element.cloneNode(deep=true);
+	let idNum = player.history.length + 1;
+	let sceneText = room.longText ? room.text.join(" ") : room.text;
+	historyCopy.id = `${element.id}-history-${idNum}`;
+	historyCopy.childNodes.forEach((e) => {
+		e.id = `${e.id}-history-${idNum}`;
+		if (e.id.startsWith("story-text")) {
+			e.textContent = sceneText;
+		}
+	});
+	player.history.push(historyCopy);
+}
+
 function createButton(idNum) {
 	newButton = document.createElement("button");
 	newButton.type = "button"
@@ -7,9 +23,19 @@ function createButton(idNum) {
 }
 
 function deleteChoiceButtons(buttonArray) {
-	// Reset button array and remove buttons from DOM.
 	buttonArray.forEach( (b) => b.remove() );
-	while (choiceBtnArr.length > 0) choiceBtnArr.pop();
+}
+
+function hideChoiceButtons(buttonArray) {
+	buttonArray.forEach( (el) => { el.style.display = "none"; });
+}
+
+function showChoiceButtons(buttonArray) {
+	buttonArray.forEach( (el) => { el.style.display = "flex"; });
+}
+
+function enterChamber() {
+	changeScene(rooms.y0);
 }
 
 function backToTitle() {
@@ -26,16 +52,18 @@ function computerExplodes() {
 
 function makeChoice(choices) {
 	console.log(`DEBUG: choices ${choices}`)
-	next.value  = event.currentTarget;
 	// TODO: delete debug print statements
 	for (let i = 0; i < choiceBtnArr.length; i++) {
 		let currentId = `choice-${i+1}-btn`
-		if (next.value.id === currentId) {
+		if (event.currentTarget.id === currentId) {
 			console.log(`DEBUG: should be executing ${choices[i]}`)
-			// Just return it?
 			choices[i]();
 		}
 	}
+}
+
+function resetEventListener(element) {
+	element.removeEventListener("click", makeChoice); 
 }
 
 function updateSymbols(symbolToRemove) {
@@ -47,11 +75,13 @@ let collectedShards = [];
 
 function updateInventoryUI() {
   const countEl = document.getElementById("shard-count");
-  const listEl = document.getElementById("inventory-list");
+  const shardListEl = document.getElementById("inventory-list-shards");
+	const itemListEl = document.getElementById("inventory-list-items");	
 
-  if (countEl && listEl) {
+  if (countEl && shardListEl) {
     countEl.textContent = collectedShards.length;
-    listEl.textContent = collectedShards.length > 0 ? collectedShards.join(", ") : "None";
+    shardListEl.textContent = collectedShards.length > 0 ? collectedShards.join(", ") : "None";
+		itemListEl.textContent = player.inventory.contents.length > 0 ? player.inventory.list.join(", ") : "None";
   }
 }
 

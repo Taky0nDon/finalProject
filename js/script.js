@@ -1,26 +1,27 @@
-// Hide choice buttons until form is completed.
-const choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
-choiceBtnArr.forEach((b) => b.style.display = "none");
-
 // Game loop won't start until all scripts and other assets are loaded.
 window.addEventListener('load', function () {
-	let cookies = document.cookie.split("&");
+	// If cookie doesn't exist that means form still has to be filled out
+	if (!document.cookie) return;
+	let cookies = document.cookie.split("; ");
+	console.log(`DEBUG: ${cookies}`);
 	for (let c of cookies) {
 		let cName, cValue;
 		[cName, cValue] = c.split("=");
+		console.log(`DEBUG: cookie name: ${cName} cookie valu: ${cValue}`);
 		// Only have to fill out form once.
 		if (cName === "userName") {
-			startGame();
+			player.name = cValue;
+		}
+		if (cName === "charGender") {
+			player.gender = cValue;
 		}
 	}
-
-	if (startBtnEl) {
-		startBtnEl.addEventListener("click",
-		function (event) {event.preventDefault; startGame();});
-	}
+	startGame();
 });
 
-const history = []; // Array to hold visited paragraph elements
+// Hide choice buttons until form is completed.
+const choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
+choiceBtnArr.forEach((b) => b.style.display = "none");
 
 const sceneTitleId = "scene-title";
 const storyTextId = "story-text";
@@ -28,46 +29,44 @@ const playerStatusId = "player-status";
 const formId = "player-form";
 
 // get Element objects
-const storyContainer = document.getElementById("story-container")
 const startBtnEl = document.getElementById("start-btn")
+const storyContainer = document.getElementById("story-container")
 const sceneTitleEl = document.getElementById(sceneTitleId);
 const storyTextEl = document.getElementById(storyTextId);
 const playerStatusEl = document.getElementById(playerStatusId);
 const formEl = document.forms[0];
 
-// Monitor DOM for changes and append to history.
-const historyBuilder = new MutationObserver(function (mut) {
-	console.log(`DEBUG: mutation: "${mut}"`);
-
+startBtnEl.addEventListener("click", function (event) {
+	console.log(`DEBUG: Start game button clicked`);
+	event.preventDefault;
+	const cookieAge = 60*60*24*30;
+	const charName = document.getElementById("player-name").value;
+	const charGender = document.getElementById("player-gender").value;
+	document.cookie = `userName=${charName};max-age=${cookieAge}`
+	document.cookie = `charGender=${charGender};max-age=${cookieAge}`;
 });
-historyBuilder.observe(storyContainer, {subtree: true, characterData: true});
+// Create player object
 
-// Declare player so it has global scope
 const player = new Player();
 
 function startGame() {
-	// Name not being saved.
-	player.name = document.getElementById("player-name").value;
-	player.gender = document.getElementById("player-gender").value;
-	if (!document.cookie) {
-		document.cookie = `userName=${player.name}&charGender=${player.gender}`;
-	}
 	// Hide form
 	formEl.style.display = "none";
 	// Show choice buttons
 	choiceBtnArr.forEach(function (el) {el.style.display = "flex";});
-	// TODO: Make this dissolve away.
-	changeScene(rooms.titleScreen)
+	// TODO: Make this dissolve away. setInterval opportunity?
+	changeScene(rooms["titleScreen"])
 	setTimeout(changeScene, 2000, rooms[0]);
-		// Way to make this one a new line without using innerHTML?
 	
 }
 
+// instead of separate arguments for btn text and branches bool, pass obj?
 function changeScene(room) {
 	let longTextIdx = 0;
 	sceneTitleEl.textContent = room.title;
 	storyTextEl.textContent = room.longText ? room.text[longTextIdx++] : room.text;
 	playerStatusEl.textContent = room.pStatus;
+
 
 	if (room.longText) {
 		let promptMoreText = document.createElement("span");
@@ -85,14 +84,15 @@ function changeScene(room) {
 		);
 	}
 
+	console.log(`DEBUG: Adding to history...`);
+	addToHistory(storyContainer, room);
 	let choices = [];
 	deleteChoiceButtons(choiceBtnArr);
 	// Add event listeners to the buttons so we know how to proceed
 	if (room.branches) {
-		// DEBUG
 		for (let branch in room.branches){
-			console.log(`KEYS: ${Object.keys(room.branches[branch])}`);
-			console.log(`VALUES: ${Object.values(room.branches[branch])}`);
+			console.log(Object.keys(room.branches[branch]));
+			console.log(Object.values(room.branches[branch]));
 			if (!room.branches.hasOwnProperty(branch)) continue;
 			let fn = room.branches[branch][1]
 			console.log(`DEBUG: Putting function ${fn} in choices arr`);
@@ -109,18 +109,15 @@ function changeScene(room) {
 		choiceBtnArr.forEach(function getChoice(el, idx) {
 			console.log(`DEBUG: ${idx}`);
 			el.addEventListener("click", choices[idx]);
-				/*(event) => {
-				makeChoice(choices);
-			});
-			*/
 		})
 	}
-}
+	
+	choiceBtnArr.forEach(function getChoice(el) {
+		el.addEventListener("click", (event) => {
+			makeChoice(choices);
+		});
+	})
 
-/*
-				changeScene("You thought this was a game?",
-					"The computer exploded violently. All that was left was an unpleasant smell.",
-					"Current status: crispy",
-					false)
-*/
+	showChoiceButtons(choiceBtnArr);
+}
 
