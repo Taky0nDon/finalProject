@@ -20,8 +20,6 @@ window.addEventListener('load', function () {
 // Hide choice buttons until form is completed.
 const choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
 choiceBtnArr.forEach((b) => b.style.display = "none");
-// TODO: Write functions for each room and control flow that way?
-const history = []; // Array to hold visited paragraph elements
 
 const sceneTitleId = "scene-title";
 const storyTextId = "story-text";
@@ -33,6 +31,7 @@ const next = {
 
 // get Element objects
 const startBtnEl = document.getElementById("start-btn")
+const storyContainer = document.getElementById("story-container")
 const sceneTitleEl = document.getElementById(sceneTitleId);
 const storyTextEl = document.getElementById(storyTextId);
 const playerStatusEl = document.getElementById(playerStatusId);
