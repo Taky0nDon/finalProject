@@ -1,7 +1,8 @@
-// TODO: Center text in choice buttons.
 // Game loop won't start until all scripts and other assets are loaded.
 window.addEventListener('load', function () {
-	let cookies = document.cookie.split("&");
+	// If cookie doesn't exist that means form still has to be filled out
+	if (!document.cookie) return;
+	let cookies = document.cookie.split("; ");
 	console.log(`DEBUG: ${cookies}`);
 	for (let c of cookies) {
 		let cName, cValue;
@@ -15,13 +16,7 @@ window.addEventListener('load', function () {
 			player.gender = cValue;
 		}
 	}
-
-	if (startBtnEl) {
-		startBtnEl.addEventListener("click", function (event) {
-			event.preventDefault; startGame();
-		});
-	}
-	else startGame();
+	startGame();
 });
 
 // Hide choice buttons until form is completed.
@@ -41,21 +36,25 @@ const storyTextEl = document.getElementById(storyTextId);
 const playerStatusEl = document.getElementById(playerStatusId);
 const formEl = document.forms[0];
 
+startBtnEl.addEventListener("click", function (event) {
+	console.log(`DEBUG: Start game button clicked`);
+	event.preventDefault;
+	const cookieAge = 60*60*24*30;
+	const charName = document.getElementById("player-name").value;
+	const charGender = document.getElementById("player-gender").value;
+	document.cookie = `userName=${charName};max-age=${cookieAge}`
+	document.cookie = `charGender=${charGender};max-age=${cookieAge}`;
+});
 // Create player object
 
 const player = new Player();
 
 function startGame() {
-	if (!document.cookie) {
-		document.cookie = `userName=${player.name}&charGender=${player.gender}`;
-		player.name = document.getElementById("player-name").value;
-		player.gender = document.getElementById("player-gender").value;
-	}
 	// Hide form
 	formEl.style.display = "none";
 	// Show choice buttons
 	choiceBtnArr.forEach(function (el) {el.style.display = "flex";});
-	// TODO: Make this dissolve away.
+	// TODO: Make this dissolve away. setInterval opportunity?
 	changeScene(rooms["titleScreen"])
 	setTimeout(changeScene, 2000, rooms[0]);
 	
