@@ -112,7 +112,6 @@ const rooms = {
 		title: "Back to Where It All Began",
 		text: "You find yourself back in the strange room with the symbols on the walls. The only difference is now, you have one fewer from which to choose.",
 		pStatus: "Exasperated",
-		// TODO: Figure out how to alter # of symbols.
 		branches: {
 			...symbols,
 		},
