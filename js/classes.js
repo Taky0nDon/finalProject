@@ -25,9 +25,12 @@ class Player {
 class Inventory {
 	constructor() {
 		this.contents = [];
+		this.list = [];
 	}
 	addItem(item) {
 		this.contents.push(item);
+		this.list.push(item.name);
+		updateInventoryUI();
 	}
 }
 
