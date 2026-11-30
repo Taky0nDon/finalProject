@@ -10,16 +10,8 @@ function deleteChoiceButtons(buttonArray) {
 	buttonArray.forEach( (b) => b.remove() );
 }
 
-function hideChoiceButtons(buttonArray) {
-	buttonArray.forEach( (el) => { el.style.display = "none"; });
-}
-
 function showChoiceButtons(buttonArray) {
 	buttonArray.forEach( (el) => { el.style.display = "flex"; });
-}
-
-function enterChamber() {
-	changeScene(rooms.y0);
 }
 
 function backToTitle() {
@@ -45,13 +37,6 @@ function makeChoice(choices) {
 			choices[i]();
 		}
 	}
-}
-
-function resetEventListener(element) {
-	element.removeEventListener("click", makeChoice); 
-}
-
-function inspectGlitch() {
 }
 
 function updateSymbols(symbolToRemove) {
