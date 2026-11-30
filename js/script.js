@@ -49,7 +49,7 @@ function startGame() {
 	// Show choice buttons
 	choiceBtnArr.forEach(function (el) {el.style.display = "flex";});
 	// TODO: Make this dissolve away.
-	changeScene(rooms["title"])
+	changeScene(rooms["titleScreen"])
 	setTimeout(changeScene, 2000, rooms[0]);
 		// Way to make this one a new line without using innerHTML?
 	
