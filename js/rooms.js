@@ -152,11 +152,8 @@ const rooms = {
 		},
 	},
 	spiralTerm: {
-<<<<<<< HEAD
 
-=======
 // TODO: Player should receive a shard at this screen. (javon)
->>>>>>> main
 		title: "ada@timebunker:$",
 		text: "The disembodied terminal interface hovers in front of you. Characters appear, randomly at first, but soon you realize you can control them. Whatever you think appears, and you can run your commands by blinking. Which command do you run?",
 		pStatus: "Wishing whoever maintained this terminal had installed tldr",
@@ -184,7 +181,6 @@ const rooms = {
 			}]
 		}
 	},
-<<<<<<< HEAD
   spiralReadLogs: {
     	title: "ERROR!",
    	 	text: "You were never the player. System wiped.",
@@ -198,7 +194,6 @@ const rooms = {
       ],
     }
   },
-=======
 	spiralReadLogs: {
 		title: "ERROR!",
 		text: "You were never the player. System wiped.",
@@ -210,7 +205,6 @@ const rooms = {
 			}],
 		}
 	},
->>>>>>> main
 	spiralPortal: {
  		title: "Everything Changed But Nothing Is Different",
     	text: "You come out of the portal back into your room. Demiurge.exe is gone. There's a note taped to your monitor in eerily perfect hand writing. It reads: 'gg. Touch some grass for me.'",
@@ -235,13 +229,5 @@ const rooms = {
 				changeScene(rooms.backToChamber);
 			}]
 		}
-	},
-	skullStart: {
-		title: "",
-		text: "",
-		pStatus: "",
-		branches: {
-		},
-	},
+	}
 }
-
