@@ -26,6 +26,9 @@ class Inventory {
 	constructor() {
 		this.contents = [];
 	}
+	addItem(item) {
+		this.contents.push(item);
+	}
 }
 
 class Item {
