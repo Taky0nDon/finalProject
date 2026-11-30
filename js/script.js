@@ -1,4 +1,7 @@
-// TODO: Center text in choice buttons.
+// Hide choice buttons until form is completed.
+const choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
+choiceBtnArr.forEach((b) => b.style.display = "none");
+
 // Game loop won't start until all scripts and other assets are loaded.
 window.addEventListener('load', function () {
 	let cookies = document.cookie.split("&");
@@ -17,10 +20,6 @@ window.addEventListener('load', function () {
 	}
 });
 
-// Hide choice buttons until form is completed.
-const choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
-choiceBtnArr.forEach((b) => b.style.display = "none");
-// TODO: Write functions for each room and control flow that way?
 const history = []; // Array to hold visited paragraph elements
 
 const sceneTitleId = "scene-title";
@@ -39,7 +38,6 @@ const playerStatusEl = document.getElementById(playerStatusId);
 const formEl = document.forms[0];
 
 // Create player object
-
 const player = new Player();
 
 function startGame() {
@@ -53,17 +51,13 @@ function startGame() {
 	// Show choice buttons
 	choiceBtnArr.forEach(function (el) {el.style.display = "flex";});
 	// TODO: Make this dissolve away.
-	changeScene(rooms["title"])
+	changeScene(rooms.titleScreen)
 	setTimeout(changeScene, 2000, rooms[0]);
 		// Way to make this one a new line without using innerHTML?
 	
 }
 
-// instead of separate arguments for btn text and branches bool, pass obj?
 function changeScene(room) {
-	choiceBtnArr.splice(0, choiceBtnArr.length, ...choiceBtnArr.filter((e) => e !== undefined));
-	// TODO: Should I just create new buttons every time instead
-	// of trying to manage event listeners?
 	sceneTitleEl.innerText = room.title;
 	storyTextEl.innerText = room.text;
 	playerStatusEl.innerText = room.pStatus;
@@ -88,15 +82,13 @@ function changeScene(room) {
 			choiceBtnArr.push(newButton);
 			document.getElementById("button-group").appendChild(newButton);
 		}
-	}
-	
-	choiceBtnArr.forEach(function getChoice(el) {
-		el.addEventListener("click", (event) => {
-			makeChoice(choices);
-		});
-	})
 
-	showChoiceButtons(choiceBtnArr);
+		choiceBtnArr.forEach(function getChoice(el) {
+			el.addEventListener("click", (event) => {
+				makeChoice(choices);
+			});
+		})
+	}
 }
 
 /*

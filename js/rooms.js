@@ -21,7 +21,8 @@ const rooms = {
 		pStatus: "Win/Lose",
 		branches: {}
 	},
-	title: {
+	// TODO: Make title  move up from bottom to position and put by line
+	titleScreen: {
 		title: "Between the Interpolated",
 		text: "",
 		pStatus: "",
@@ -53,7 +54,7 @@ const rooms = {
 		branches: {
 			gameOver:
 				["Start Over", () => {
-					changeScene(rooms.title);
+					changeScene(rooms.titleScreen);
 					setTimeout(changeScene, 3000, rooms[0]);
 					}
 				]
@@ -86,8 +87,9 @@ const rooms = {
 		pStatus: "Sweaty",
 		branches: {
 			inspect: ["Inspect the strange phenomenon", () => {changeScene(rooms.spiralInspect);}],
-			keepRunning: ["Keep running.", () => {
+			keepRunning: ["Keep running.", function () {
 				updateSymbols("spiral");
+				changeScene(rooms.backToChamber);
 			}],
 		},
 	},
