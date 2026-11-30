@@ -1,20 +1,3 @@
-let collectedShards = [];
-
-function collectShard(shardName) {
-  if (!collectedShards.includes(shardName)) {
-    collectedShards.push(shardName);
-  }
-}
-function showSummary(outcome) {
-  const shardCount = collectedShards.length;
-  const shardList = shardCount > 0 ? collectedShards.join(", ") : "None";
-
-  rooms.summary.pStatus = outcome;
-  rooms.summary.text = `Outcome: ${outcome} | Shards Collected (${shardCount}/4): ${shardList}`;
-  changeScene(rooms.summary);
-}
-
-
 let symbols = {
 			eye: ["Glowing eye",
 				() => changeScene(rooms.eyeStart)
@@ -38,7 +21,8 @@ const rooms = {
 		pStatus: "Win/Lose",
 		branches: {}
 	},
-	title: {
+	// TODO: Make title  move up from bottom to position and put by line
+	titleScreen: {
 		title: "Between the Interpolated",
 		text: "",
 		pStatus: "",
@@ -49,7 +33,7 @@ const rooms = {
 		text: "DO YOU WANT TO DOWNLOAD DEMIURGE.EXE?",
 		pStatus: "Curious",
 		branches: {
-			yes: ["Yes", enterChamber],
+			yes: ["Yes", function () {changeScene(rooms.y0);}],
 			no: ["No", computerExplodes]
 		}
 	},
@@ -70,27 +54,51 @@ const rooms = {
 		branches: {
 			gameOver:
 				["Start Over", () => {
-					changeScene(rooms.title);
+					changeScene(rooms.titleScreen);
 					setTimeout(changeScene, 3000, rooms[0]);
 					}
 				]
 		}
 	},
+	earnedShard: {
+		title: "You have discovered a shard!",
+		text: "The weird jagged little crystal floats and spins, and you can't help yourself. You reach out and grab it. Miraculously, you don't die.",
+		pStatus: "One little shard richer",
+	},
 	eyeStart: {
-		title: "",
-		text: "",
-		pStatus: "",
+		title: "Ahab Unbound",
+		text: ["You find yourself in a small room, staring into the worn face of a grizzled man you can only describe as a Sailor Wizard. Much to your dismay, he speaks, as evidenced by the sudden scent of unburied fish...","'You get but one chance to prove your worth to me, and I will not repeat myself. Answer quickly. You are stranded, ice bound, and spot an albatross. What do you do?'"],
+		longText: true,
+		pStatus: "Incredulous",
 		branches: {
+			shootAlbatross: ["Shoot it.",
+				function () {
+					sword = new Item("Fiendish Sword",
+						"The blade is light and sharp. Perfect for murding innocent birds, you freak.",
+						"img\\fiendingSword.png"
+					);
+					player.inventory.addItem(sword);
+				}
+			],
+			feedAlbatross: ["Feed it.",
+				function () {
+					player.numShards++;
+					changeScene(earnedShard);
+					setTimeout(changeScene, 3000, rooms.chanceToGoBack);
+				}
+			]
 		},
+	},
+	martimeWanderers: {
+		title: "The Brotherhood of Maritime Wanderers",
+		text: "Welcome! As a reward for your mercy, we have extended an invitation to you. Will you join our society?",
+		pStatus: "Feeling appreciated, for once.",
+		branches: {
+			join: [],
+			dontJont: []
+		}
 	},
 	qmStart: {
-		title: "",
-		text: "",
-		pStatus: "",
-		branches: {
-		},
-	},
-	skullStart: {
 		title: "",
 		text: "",
 		pStatus: "",
@@ -103,8 +111,9 @@ const rooms = {
 		pStatus: "Sweaty",
 		branches: {
 			inspect: ["Inspect the strange phenomenon", () => {changeScene(rooms.spiralInspect);}],
-			keepRunning: ["Keep running.", () => {
+			keepRunning: ["Keep running.", function () {
 				updateSymbols("spiral");
+				changeScene(rooms.backToChamber);
 			}],
 		},
 	},
@@ -126,17 +135,15 @@ const rooms = {
 		},
 	},
 	spiralTerm: {
-
+// TODO: Player should receive a shard at this screen. (javon)
 		title: "ada@timebunker:$",
 		text: "The disembodied terminal interface hovers in front of you. Characters appear, randomly at first, but soon you realize you can control them. Whatever you think appears, and you can run your commands by blinking. Which command do you run?",
 		pStatus: "Wishing whoever maintained this terminal had installed tldr",
 		branches: {
 			readLogs: ["cat /var/log/*", () => {
-				collectShard("Spiral Shard");
 				changeScene(rooms.spiralReadLogs);
 			}],
 			enterRoot: ["su root", () => {
-				collectShard("Spiral Shard");
 				changeScene(rooms.spiralEnterRoot);
 			}]
 		}
@@ -154,32 +161,25 @@ const rooms = {
 			}]
 		}
 	},
-  spiralReadLogs: {
-    	title: "ERROR!",
-   	 	text: "You were never the player. System wiped.",
-    	pStatus: "Deallocated",
-    	branches: {
-      	b: [
-        "The end.",
-        () => {
-          showSummary("Lose - System Wiped");
-        }
-      ],
-    }
-  },
+	spiralReadLogs: {
+		title: "ERROR!",
+		text: "You were never the player. System wiped.",
+		pStatus: "Deallocated",
+		branches: {
+			b: ["The end.", () => {
+// TODO: Implement summary post ending screen. (javon)
+					changeScene();
+			}],
+		}
+	},
 	spiralPortal: {
- 		title: "Everything Changed But Nothing Is Different",
-    	text: "You come out of the portal back into your room. Demiurge.exe is gone. There's a note taped to your monitor in eerily perfect hand writing. It reads: 'gg. Touch some grass for me.'",
-    	pStatus: "Derealized",
-    	branches: {
-      	stats: [
-        "Show stats",
-        () => {
-          showSummary("Win - Escaped the Simulation");
-        }
-      ]
-    }
-  },
+		title: "Everything Changed But Nothing Is Different",
+		text: "You come out of the portal back into your room. Demiurge.exe is gone. There's a note taped to your monitor in eerily perfect hand writing. It reads: 'gg. Touch some grass for me.'",
+		pStatus: "Derealized",
+		branches: {
+			stats: ["Show stats", () => changeScene(rooms.summary)]
+		}
+	},
 	spiralDelete: {
 		title: "CRITICAL ERROR!",
 // TODO: Do that thing where you have all the overlapping unicodes to garble the text
@@ -191,6 +191,13 @@ const rooms = {
 				changeScene(rooms.backToChamber);
 			}]
 		}
-	}
+	},
+	skullStart: {
+		title: "",
+		text: "",
+		pStatus: "",
+		branches: {
+		},
+	},
 }
 
