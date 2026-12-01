@@ -60,6 +60,7 @@ const rooms = {
 				]
 		}
 	},
+	//TODO: make sure this uses the new shard system
 	earnedShard: {
 		title: "You have discovered a shard!",
 		text: "The weird jagged little crystal floats and spins, and you can't help yourself. You reach out and grab it. Miraculously, you don't die.",
@@ -74,10 +75,11 @@ const rooms = {
 			shootAlbatross: ["Shoot it.",
 				function () {
 					sword = new Item("Fiendish Sword",
-						"The blade is light and sharp. Perfect for murding innocent birds, you freak.",
+						"The blade is light and sharp. Perfect for murdering innocent birds, you freak.",
 						"img\\fiendingSword.png"
 					);
 					player.inventory.addItem(sword);
+					changeScene(rooms.eyeFork);
 				}
 			],
 			feedAlbatross: ["Feed it.",
@@ -89,13 +91,52 @@ const rooms = {
 			]
 		},
 	},
+	eyeFork: {
+		title: "A Fork in the Road",
+		text: "The corridor comes to abrupt end and you are forced to make a choice. Both seem equally dismal.",
+		pStatus: "Wishing for a compass",
+		branches: {
+			left: ["Go left.", function () {
+				changeScene(eyePodium);
+				collectShard("Lectern Shard");
+			}],
+			right: ["Go right.", function () {
+				changeScene(consumedByGnosticator);
+			}],
+		},
+	},
+	eyePodium: {
+		title: "Cavern of the Lectern",
+		text: "You enter a large room, dark and empty. The sole source of illumination is a sputtering torch mounted to an ornate podium. A tattered tome lies beneath the torch light.",
+		pStatus: "",
+		branches: {
+			0: ["Inspect the book.", function () {
+				changeScene(eyeInspectBook);
+			}],
+		}
+	},
+	eyeInspectBook: {
+		title: "",
+		text: "",
+		pStatus: "",
+		branches: {
+			0: ["", function () {
+			}]
+		},
+	consumedByGnosticator: {
+	},
 	martimeWanderers: {
-		title: "The Brotherhood of Maritime Wanderers",
+		title: "The Circle of Maritime Wanderers",
 		text: "Welcome! As a reward for your mercy, we have extended an invitation to you. Will you join our society?",
 		pStatus: "Feeling appreciated, for once.",
 		branches: {
-			join: [],
-			dontJont: []
+			join: ["Join the circle", function () {
+				collectShard("Maritime Shard");
+			}],
+			dontJont: ["Refuse", function () {
+				if (player.inventory.contains(sword) { //TODO: implement
+
+			}]
 		}
 	},
 	qmStart: {
