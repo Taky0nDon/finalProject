@@ -78,6 +78,8 @@ body {
 }
 
 #player-status {
+  display: flex;
+  justify-content: space-between;
   font-size: 0.85rem;
   color: #ff5964;
   margin-bottom: 20px;

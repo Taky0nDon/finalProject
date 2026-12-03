@@ -19,7 +19,7 @@ const rooms = {
 		title: "Summary here",
 		text: "Player stats",
 		pStatus: "Win/Lose",
-		branches: {}
+		branches: false
 	},
 	// TODO: Make title  move up from bottom to position and put by line
 	titleScreen: {
@@ -80,13 +80,15 @@ const rooms = {
 					);
 					player.inventory.addItem(sword);
 					changeScene(rooms.eyeFork);
+                    console.log("shot albatross");
 				}
 			],
 			feedAlbatross: ["Feed it.",
 				function () {
 					player.numShards++;
-					changeScene(earnedShard);
+					changeScene(rooms.earnedShard);
 					setTimeout(changeScene, 3000, rooms.chanceToGoBack);
+                    console.log("fed albatross");
 				}
 			]
 		},
@@ -97,11 +99,11 @@ const rooms = {
 		pStatus: "Wishing for a compass",
 		branches: {
 			left: ["Go left.", function () {
-				changeScene(eyePodium);
+				changeScene(rooms.eyePodium);
 				collectShard("Lectern Shard");
 			}],
 			right: ["Go right.", function () {
-				changeScene(consumedByGnosticator);
+				changeScene(rooms.consumedByGnosticator);
 			}],
 		},
 	},
@@ -111,18 +113,35 @@ const rooms = {
 		pStatus: "",
 		branches: {
 			0: ["Inspect the book.", function () {
-				changeScene(eyeInspectBook);
+				changeScene(rooms.eyeInspectBook);
+                const countdownLength = 10;
+                const timerEl = createTimerEl(countdownLength);
+                timerEl.display = "flex";
+                playerStatusEl.appendChild(timerEl);
+                let timer = setInterval(function () {
+                    timerEl.textContent = parseInt(timerEl.textContent) - 1;
+                    if (+timerEl.textContent == 0) {
+                        clearInterval(timer);
+                        // changeScene();
+                        showSummary("Lose - You Failed to Satisfy the Tome");
+                    }
+                }, 1050);
 			}],
 		}
 	},
 	eyeInspectBook: {
-		title: "",
-		text: "",
-		pStatus: "",
+		title: "Contribute or perish",
+		text: ["An elegeant fountain pens float down from the gloom, accompanied by a horrid groaning",
+            "The torch flares up, enough to reveal the walls. It doesn't take long to realize ",
+            "that they're closing enough. A voice threatens to shatter your skull:",
+            "'What pleasure I take in hubris such as yours. Justify yourself, prove yourself worthy of the privilege of beholding my tome. The only way to stop the walls is to contribute to the knowledge of the realm.'"],
+		pStatus: "Cowering",
 		branches: {
-			0: ["", function () {
+			0: ["Enter Knowledge", function () {
+                console.log("Awaiting knowledge...");
 			}]
-		},
+		}
+    },
 	consumedByGnosticator: {
 	},
 	martimeWanderers: {
@@ -134,8 +153,9 @@ const rooms = {
 				collectShard("Maritime Shard");
 			}],
 			dontJont: ["Refuse", function () {
-				if (player.inventory.contains(sword) { //TODO: implement
-
+				if (player.inventory.contains(sword)) { //TODO: implement
+                    changeScene({text: "you don't have a sword"});
+                }
 			}]
 		}
 	},
@@ -355,5 +375,13 @@ const rooms = {
 				changeScene(rooms.backToChamber);
 			}]
 		}
-	}
+	},
+    // Delete this maybe.
+    youDied: {
+        title: "You Died!",
+        text: "It was a good try, but I'm sorry you have so little to show for it.",
+        pStatus: "Dead",
+        branches: {
+        }
+    },
 }

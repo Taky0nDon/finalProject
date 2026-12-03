@@ -20,7 +20,7 @@ window.addEventListener('load', function () {
 });
 
 // Hide choice buttons until form is completed.
-const choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
+let choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
 choiceBtnArr.forEach((b) => b.style.display = "none");
 
 const sceneTitleId = "scene-title";
@@ -62,13 +62,22 @@ function startGame() {
 
 // instead of separate arguments for btn text and branches bool, pass obj?
 function changeScene(room) {
+    // Remove buttons from DOM 
+    choiceBtnArr.forEach(function (btn) {btn.remove();});
+    // Reset button array
+    choiceBtnArr = [];
+    console.log(`DEBUG: Choice Button Arr: ${choiceBtnArr}`);
+    console.log(`DEBUG: Room: ${JSON.stringify(room)}`);
+	const choices = [];
 	let longTextIdx = 0;
 	sceneTitleEl.textContent = room.title;
 	storyTextEl.textContent = room.longText ? room.text[longTextIdx++] : room.text;
 	playerStatusEl.textContent = room.pStatus;
 
 
-	if (room.longText) {
+	hideChoiceButtons(choiceBtnArr);
+    console.log(`room.longText: ${room.longText}`);
+	if (room.longText !== undefined) {
 		let promptMoreText = document.createElement("span");
 		promptMoreText.textContent = "Press SPACE to continue";
 		storyContainer.appendChild(promptMoreText);
@@ -79,38 +88,19 @@ function changeScene(room) {
 				if (longTextIdx >= room.text.length) {
 					promptMoreText.remove();
 					document.removeEventListener("keydown", continueText);
+                    showChoices(room.branches, choices, choiceBtnArr);
 				}
 			}
 		);
 	}
+    else {
+        console.log("DEBUG ELSE BRANCH");
+        showChoices(room.branches, choices, choiceBtnArr);
+    }
 
 	console.log(`DEBUG: Adding to history...`);
 	addToHistory(storyContainer, room);
-	let choices = [];
-	deleteChoiceButtons(choiceBtnArr);
 	// Add event listeners to the buttons so we know how to proceed
-	if (room.branches) {
-		for (let branch in room.branches){
-			console.log(Object.keys(room.branches[branch]));
-			console.log(Object.values(room.branches[branch]));
-			if (!room.branches.hasOwnProperty(branch)) continue;
-			let fn = room.branches[branch][1]
-			console.log(`DEBUG: Putting function ${fn} in choices arr`);
-			choices.push(fn);
-			newButton = document.createElement("button");
-			newButton.type = "button"
-			newButton.id = `choice-${choices.length}-btn`;
-			newButton.class = "choice-btn";
-			newButton.innerText = room.branches[branch][0];
-			choiceBtnArr.push(newButton);
-			document.getElementById("button-group").appendChild(newButton);
-		}
-
-		choiceBtnArr.forEach(function getChoice(el, idx) {
-			console.log(`DEBUG: ${idx}`);
-			el.addEventListener("click", choices[idx]);
-		})
-	}
 	
 	choiceBtnArr.forEach(function getChoice(el) {
 		el.addEventListener("click", (event) => {
@@ -118,6 +108,7 @@ function changeScene(room) {
 		});
 	})
 
-	showChoiceButtons(choiceBtnArr);
+
+	//showChoiceButtons(choiceBtnArr);
 }
 
