@@ -1,3 +1,7 @@
+function createTimerEl() {
+    return document.createElement("span")
+}
+
 function addToHistory(element, room) {
 	// Add currently displayered story div and child nodes to history.
 	// Copy nodes and give them unique IDs before adding to history
