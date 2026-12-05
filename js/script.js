@@ -48,6 +48,7 @@ startBtnEl.addEventListener("click", function (event) {
 // Create player object
 
 const player = new Player();
+const gamestate = new GameState();
 
 function startGame() {
 	// Hide form

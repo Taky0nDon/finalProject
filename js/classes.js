@@ -8,6 +8,13 @@ class RoomManager {
 	}
 }
 
+class GameState {
+    constructor(player, history) {
+        this.player = player;
+        this.history = history;
+    }
+}
+
 class Player {
 	constructor(name,
 		        gender,
