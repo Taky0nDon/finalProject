@@ -1,3 +1,16 @@
+function saveGameState(player) {
+    let stateToSave = JSON.stringify(player);
+    localStorage.setItem("state", stateToSave);
+}
+
+function loadGameState(player) {
+    stateToLoad = JSON.parse(localStorage.getItem("state"));
+    for (field in stateToLoad) {
+        player[field] = stateToLoad[field];
+    }
+    changeScene(player.lastRoom);
+}
+
 function showChoices(branches, choicesArray, choiceBtnArr) {
 	if (branches) {
 		for (let branch in branches){
