@@ -21,7 +21,7 @@ window.addEventListener('load', function () {
 
 // Hide choice buttons until form is completed.
 let choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
-choiceBtnArr.forEach((b) => b.style.display = "none");
+hideChoiceButtons(choiceBtnArr);
 
 const sceneTitleId = "scene-title";
 const storyTextId = "story-text";
@@ -35,7 +35,46 @@ const sceneTitleEl = document.getElementById(sceneTitleId);
 const storyTextEl = document.getElementById(storyTextId);
 const playerStatusEl = document.getElementById(playerStatusId);
 const formEl = document.forms[0];
+const saveBtn = document.getElementById("save-btn");
+const loadBtn = document.getElementById("load-btn");
 
+// Create player object
+const player = new Player();
+const room = new Array();
+
+// Global variable for room
+
+// Save Button
+saveBtn.addEventListener("click", function (event) {
+    saveGameState(player);
+});
+
+// Load Button
+loadBtn.addEventListener("click", function (event) {
+    console.log("loading");
+    try {
+        loadGameState(player);
+    }
+    catch (error) {
+        let errBox = document.createElement("dialog")
+        let errP = document.createElement("p")
+        let errText = document.createTextNode("You cannot load without saving first.");
+        let closeBtn = document.createElement("button")
+        closeBtn.textContent = "OK";
+        errP.appendChild(errText);
+        errBox.appendChild(errP);
+        errBox.appendChild(closeBtn);    
+        storyContainer.append(errBox);
+        errBox.showModal();
+        closeBtn.addEventListener("click", function () {
+            errBox.close();
+        });
+        changeScene(room[0]);
+    }
+
+});
+
+// Start Game (if not already filled in form)
 startBtnEl.addEventListener("click", function (event) {
 	console.log(`DEBUG: Start game button clicked`);
 	event.preventDefault;
@@ -45,10 +84,7 @@ startBtnEl.addEventListener("click", function (event) {
 	document.cookie = `userName=${charName};max-age=${cookieAge}`
 	document.cookie = `charGender=${charGender};max-age=${cookieAge}`;
 });
-// Create player object
 
-const player = new Player();
-const gamestate = new GameState();
 
 function startGame() {
 	// Hide form
@@ -57,50 +93,61 @@ function startGame() {
 	choiceBtnArr.forEach(function (el) {el.style.display = "flex";});
 	// TODO: Make this dissolve away. setInterval opportunity?
 	changeScene(rooms["titleScreen"])
+    // Show title card for 2 seconds
 	setTimeout(changeScene, 2000, rooms[0]);
-	
 }
 
-// instead of separate arguments for btn text and branches bool, pass obj?
-function changeScene(room) {
+// Change DOM content based on player choices
+function changeScene(newRoom) {
+    console.log(`DEBUG: ROOM: ${newRoom}`);
+    // Store current room in global variable.
+    // This is necessary for handling the alert caused by attempting to load
+    // without saving first.
     // Remove buttons from DOM 
     choiceBtnArr.forEach(function (btn) {btn.remove();});
     // Reset button array
     choiceBtnArr = [];
-    console.log(`DEBUG: Choice Button Arr: ${choiceBtnArr}`);
-    console.log(`DEBUG: Room: ${JSON.stringify(room)}`);
+    // Create array which will hold the functions to be used as event handlers
 	const choices = [];
+    // For rooms with a lot of text, the text will be stored as an array of strings
+    // This is the index of the currently displayed string.
 	let longTextIdx = 0;
-	sceneTitleEl.textContent = room.title;
-	storyTextEl.textContent = room.longText ? room.text[longTextIdx++] : room.text;
-	playerStatusEl.textContent = room.pStatus;
 
+    // Update title, text, and status
+	sceneTitleEl.textContent = newRoom.title;
+	storyTextEl.textContent = newRoom.longText ? newRoom.text[longTextIdx++] : newRoom.text;
+	playerStatusEl.textContent = newRoom.pStatus;
 
-	hideChoiceButtons(choiceBtnArr);
-    console.log(`room.longText: ${room.longText}`);
-	if (room.longText !== undefined) {
+    showChoices(newRoom.branches, choices, choiceBtnArr);
+
+    // Only runs if room has a longText field
+	if (newRoom.longText !== undefined) {
+        // Hide buttons until all text has been shown.
+        hideChoiceButtons(choiceBtnArr);
+        // Creates element prompting player to hit space for more text
 		let promptMoreText = document.createElement("span");
 		promptMoreText.textContent = "Press SPACE to continue";
 		storyContainer.appendChild(promptMoreText);
+
+        // Add event listener to show next string
 		document.addEventListener("keydown",
 			function continueText(event) {
+                // Do nothing if any key other than SPACE is pressed
 				if (event.key !== " ") return;
-				storyTextEl.textContent = room.text[longTextIdx++];
-				if (longTextIdx >= room.text.length) {
+                // Update story text element
+				storyTextEl.textContent = newRoom.text[longTextIdx++];
+                // Remove prompt once the final string is reached
+				if (longTextIdx >= newRoom.text.length) {
 					promptMoreText.remove();
 					document.removeEventListener("keydown", continueText);
-                    showChoices(room.branches, choices, choiceBtnArr);
+                    // Show buttons now that text is finished
+                    showChoiceButtons(choiceBtnArr);
 				}
 			}
 		);
 	}
-    else {
-        console.log("DEBUG ELSE BRANCH");
-        showChoices(room.branches, choices, choiceBtnArr);
-    }
 
-	console.log(`DEBUG: Adding to history...`);
-	addToHistory(storyContainer, room);
+	addToHistory(storyContainer, newRoom);
 	// Add event listeners to the buttons so we know how to proceed
 	
 	choiceBtnArr.forEach(function getChoice(el) {
@@ -108,8 +155,7 @@ function changeScene(room) {
 			makeChoice(choices);
 		});
 	})
-
-
-	//showChoiceButtons(choiceBtnArr);
+    
+    room[0] = newRoom;
 }
 
