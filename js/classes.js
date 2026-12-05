@@ -8,13 +8,6 @@ class RoomManager {
 	}
 }
 
-class GameState {
-    constructor(player, history) {
-        this.player = player;
-        this.history = history;
-    }
-}
-
 class Player {
 	constructor(name,
 		        gender,
@@ -26,6 +19,7 @@ class Player {
 		this.numShards = 0;
 		this.pathsTaken = [];
 		this.cracked = 0;
+        this.currentRoom = null;
 	}
 }
 
