@@ -100,3 +100,34 @@ function showSummary(outcome) {
   rooms.summary.text = `Outcome: ${outcome} | Shards Collected (${shardCount}/4): ${shardList}`;
   changeScene(rooms.summary);
 }
+let score = 0;
+let sanity = 100;
+
+function updateScore(points) {
+  score += points;
+  const scoreDisplay = document.getElementById("score-display");
+  if (scoreDisplay) scoreDisplay.textContent = score;
+}
+
+function updateSanity(amount) {
+  sanity += amount;
+  if (sanity > 100) sanity = 100;
+  if (sanity < 0) sanity = 0;
+
+  const sanityDisplay = document.getElementById("sanity-display");
+  if (sanityDisplay) sanityDisplay.textContent = sanity;
+
+  const sanityBar = document.getElementById("sanity-bar");
+  if (sanityBar) sanityBar.value = sanity;
+}
+
+function playSound(soundFile) {
+  const sfx = new Audio(soundFile);
+  sfx.play().catch((err) => {
+    console.warn("Audio playback blocked or file missing:", err);
+  });
+}
+function playSound(soundPath) {
+  const sfx = new Audio(soundPath);
+  sfx.play().catch((err) => console.warn("Audio failed:", err));
+}

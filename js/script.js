@@ -62,12 +62,20 @@ function startGame() {
 
 // instead of separate arguments for btn text and branches bool, pass obj?
 function changeScene(room) {
+	if (room.sound) {
+  playSound(room.sound);}
 	let longTextIdx = 0;
 	sceneTitleEl.textContent = room.title;
 	storyTextEl.textContent = room.longText ? room.text[longTextIdx++] : room.text;
 	playerStatusEl.textContent = room.pStatus;
 
-
+ if (room.sanityChange !== undefined) {
+    updateSanity(room.sanityChange);
+  }
+function playSound(soundPath) {
+  const sfx = new Audio(soundPath);
+  sfx.play().catch((err) => console.warn("Audio failed:", err));
+}
 	if (room.longText) {
 		let promptMoreText = document.createElement("span");
 		promptMoreText.textContent = "Press SPACE to continue";
