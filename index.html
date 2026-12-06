@@ -9,6 +9,8 @@
 <body>
       <div id="game-container">
 
+
+
     <form id="player-form">
       <label for="player-name">Name:</label>
       <input type="text" id="player-name" name="playerName" required>
@@ -32,6 +34,10 @@
   <div id="inventory-box">
 	<strong>Shards Collected (<span id="shard-count">0</span>/4):</strong>
 	<span id="inventory-list-shards">None</span>
+  <p>Sanity: <span id="sanity-display">100</span>%</p>
+  <progress id="sanity-bar" value="100" max="100"></progress>
+ </div>
+ 
 	<div id="inventory-items">
 	  <strong>Items Collected:</strong>
 	  <span id="inventory-list-items">None</span>

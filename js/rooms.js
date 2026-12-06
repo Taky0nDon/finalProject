@@ -111,6 +111,7 @@ const rooms = {
     	text: "You find yourself in a dark hallway. Shadows stretch along the damp stone walls, and a faint, rhythmic throbbing echoes from somewhere ahead.",
     	pStatus: "Uneasy",
     	sanityChange: -5,
+		sound: "audio/creak.mp3", 
     	branches: {
       	keepWalking: [
         	"Keep walking",
@@ -195,10 +196,12 @@ const rooms = {
     text: "You focus on the faint murmurs. The voices guide you to a hidden door etched seamlessly into the stone wall, pulsing with energy.",
     pStatus: "Intrigued",
     sanityChange: -5,
+	sound: "audio/whispers.mp3",
     branches: {
       enterDoor: [
         "Enter the door",
         () => {
+		  playSound("audio/whispers.mp3");
           collectShard("Skull Shard");
           changeScene(rooms.skullDoor);
         }
