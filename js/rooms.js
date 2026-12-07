@@ -123,7 +123,14 @@ const rooms = {
                     if (+timerEl.textContent == 0) {
                         clearInterval(timer);
                         // changeScene();
-                        showSummary("Lose - You Failed to Satisfy the Tome");
+						try {
+							submitKnowledgeBtn.remove();
+							inputE.remove();
+							showSummary("Lose - You Failed to Satisfy the Tome");
+						} catch (err) {
+							showSummary("Lose - You Failed to Satisfy the Tome");
+						}
+
                     }
                 }, 1050);
 			}],
@@ -148,10 +155,12 @@ const rooms = {
 					submitKnowledgeBtn.textContent = "Enter Knowledge";
 					submitKnowledgeBtn.addEventListener("click", function () {
 						if (/\w\W\w/.test(inputE.value)) {
-							console.log("ok");
+							changeScene(rooms.passedKnowledgeTest);
 						} else {
-							console.log("not ok");
+							changeScene(rooms.failedKnowledgeTest);
 						}
+						submitKnowledgeBtn.remove();
+						inputE.remove();
 					});
 					inputE.id = "knowledge-input";
 					buttonDiv.appendChild(inputE);
@@ -160,7 +169,30 @@ const rooms = {
 			}]
 		}
     },
-	consumedByGnosticator: {
+	passedKnowledgeTest: {
+		title: "Knowledge Accepted",
+		text: "As a reward for your valuable contribution, you have been made Monarch.",
+		pStatus: "Feeling regal",
+		branches: {
+			end: [
+			"The end.",
+			() => {
+			  showSummary("Lose - System Wiped");
+			}
+		  ],
+		},
+	},
+	failedKnowledgeTest: {
+		title: "Invalid Knowledge",
+		text: "Despite your efforts, your knowledge was not accepted. The book snaps shut, devouring you.",
+		pStatus: "Eaten.",
+		branches: {
+			b: [ "The end.",
+			() => {
+			  showSummary("Lose - Consumed by the Gnosticator");
+			}
+		  ],
+		}
 	},
 	martimeWanderers: {
 		title: "The Circle of Maritime Wanderers",
