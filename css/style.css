@@ -15,7 +15,7 @@ body {
   padding: 20px;
 }
 
-# container {
+#container {
     display: flex;
     flex-direction: column;
   width: 100%;
@@ -147,4 +147,37 @@ button:hover {
   color: #00f5d4;
   font-family: monospace;
   font-size: 0.95rem;
+}
+#room-img {
+  width: 100%;
+  max-width: 450px;       
+  height: 250px;          
+  object-fit: cover;      
+  border-radius: 8px;
+  display: block;
+  margin: 15px auto;
+}
+#room-img {
+  width: auto;
+  max-width: 100%;
+  max-height: 280px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 15px auto;
+}
+#inventory-box img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;    
+  vertical-align: middle;
+  margin: 0 4px;
+}
+.choice-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 8px;
 }

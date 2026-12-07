@@ -89,9 +89,16 @@ function startGame() {
 // Change DOM content based on player choices
 function changeScene(room) {
 	console.log(`DEBUG: rendering ${JSON.stringify(room, null, 2)}`);
-	if (room.imgUrl) {
-		document.getElementById("room-img").src = room.imgURL;
-	}
+	const roomImgEl = document.getElementById("room-img");
+if (room.imgUrl) {
+    roomImgEl.src = room.imgUrl;
+    roomImgEl.title = room.hoverText || room.title || "";
+    roomImgEl.alt = room.hoverText || room.title || "Scene image";
+} else {
+    roomImgEl.src = "";
+    roomImgEl.title = "";
+    roomImgEl.alt = "";
+}
 	if (room.sound) {playSound(room.sound);}
     // Remove buttons from DOM 
     choiceBtnArr.forEach(function (btn) {btn.remove();});
