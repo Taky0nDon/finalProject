@@ -1,3 +1,4 @@
+let timerId;
 let symbols = {
 			eye: ["Glowing eye",
 				() => changeScene(rooms.eyeStart)
@@ -85,8 +86,8 @@ const rooms = {
 					);
 					player.inventory.addItem(sword);
 					changeScene(rooms.eyeFork);
-					var timerId = setTimeout(function () {
-
+					timerId = setTimeout(function () {
+						changeScene(rooms.timeOut);
 					}, 3000);
                     console.log("shot albatross");
 				}
@@ -131,12 +132,12 @@ const rooms = {
 		pStatus: "Wishing for a compass",
 		branches: {
 			left: ["Go left.", function () {
-				clearTimeout(timeId);
+				clearTimeout(timerId);
 				changeScene(rooms.eyePodium);
 				collectShard("Lectern Shard");
 			}],
 			right: ["Go right.", function () {
-				clearTimeout(timeId);
+				clearTimeout(timerId);
 				changeScene(rooms.consumedByGnosticator);
 			}],
 		},

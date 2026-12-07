@@ -89,7 +89,7 @@ function startGame() {
 // Change DOM content based on player choices
 function changeScene(room) {
 	console.log(`DEBUG: rendering ${JSON.stringify(room, null, 2)}`);
-	if (room.imgUrl !== undefined) {
+	if (room.imgUrl) {
 		document.getElementById("room-img").src = room.imgURL;
 	}
 	if (room.sound) {playSound(room.sound);}

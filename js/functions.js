@@ -29,7 +29,13 @@ function loadGameState(player) {
     for (field in stateToLoad) {
         player[field] = stateToLoad[field];
     }
+	try {
     changeScene(player.lastRoom);
+	} catch (err) {
+		// REQUIREMENT F
+		console.log("Unable to load saved game.");
+		console.log(`Saved state: ${localStorage.getItem("state")}`);
+		console.log("State could not be loaded.");
 }
 
 function showChoices(branches, choicesArray, choiceBtnArr) {
