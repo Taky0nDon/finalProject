@@ -1,3 +1,81 @@
+function loadError() {
+        let errBox = document.createElement("dialog")
+        let errP = document.createElement("p")
+        let errText = document.createTextNode("You cannot load without saving first.");
+        let closeBtn = document.createElement("button")
+        closeBtn.textContent = "OK";
+        errP.appendChild(errText);
+        errBox.appendChild(errP);
+        errBox.appendChild(closeBtn);    
+        storyContainer.append(errBox);
+        errBox.showModal();
+        closeBtn.addEventListener("click", function () {
+            errBox.close();
+        });
+}
+
+function playSound(soundPath) {
+  const sfx = new Audio(soundPath);
+  sfx.play().catch((err) => console.warn("Audio failed:", err));
+}
+
+function saveGameState(player) {
+    let stateToSave = JSON.stringify(player);
+    localStorage.setItem("state", stateToSave);
+}
+
+function loadGameState(player) {
+    stateToLoad = JSON.parse(localStorage.getItem("state"));
+    for (field in stateToLoad) {
+        player[field] = stateToLoad[field];
+    }
+    changeScene(player.lastRoom);
+}
+
+function showChoices(branches, choicesArray, choiceBtnArr) {
+	if (branches) {
+		for (let branch in branches){
+			console.log(Object.keys(branches[branch]));
+			console.log(Object.values(branches[branch]));
+			if (!branches.hasOwnProperty(branch)) continue;
+			let fn = branches[branch][1]
+			console.log(`DEBUG: Putting function ${fn} in choices arr`);
+			choicesArray.push(fn);
+			newButton = document.createElement("button");
+			newButton.type = "button"
+			newButton.id = `choice-${choicesArray.length}-btn`;
+			newButton.class = "choice-btn";
+			newButton.innerText = branches[branch][0];
+			choiceBtnArr.push(newButton);
+			document.getElementById("button-group").appendChild(newButton);
+		}
+
+		choiceBtnArr.forEach(function getChoice(el, idx) {
+			console.log(`DEBUG: ${idx}`);
+			el.addEventListener("click", choicesArray[idx]);
+		})
+	}
+}
+
+function makeChoice(choices) {
+	console.log(`DEBUG: choices ${choices}`)
+	// TODO: delete debug print statements
+	for (let i = 0; i < choiceBtnArr.length; i++) {
+		let currentId = `choice-${i+1}-btn`
+		if (event.currentTarget.id === currentId) {
+			console.log(`DEBUG: should be executing ${choices[i]}`)
+			choices[i]();
+		}
+	}
+}
+
+function createTimerEl(seconds) {
+    const newSpan = document.createElement("span");
+    const newSpanText = document.createTextNode(seconds);
+    newSpan.appendChild(newSpanText);
+    return newSpan
+}
+
 function addToHistory(element, room) {
 	// Add currently displayered story div and child nodes to history.
 	// Copy nodes and give them unique IDs before adding to history
@@ -22,10 +100,6 @@ function createButton(idNum) {
 	return newButton;
 }
 
-function deleteChoiceButtons(buttonArray) {
-	buttonArray.forEach( (b) => b.remove() );
-}
-
 function hideChoiceButtons(buttonArray) {
 	buttonArray.forEach( (el) => { el.style.display = "none"; });
 }
@@ -48,18 +122,6 @@ function computerExplodes() {
 	choiceBtnArr[0].style.display = "flex";
 	choiceBtnArr[0].textContent = "Start Over";
 	choiceBtnArr[0].addEventListener("click", backToTitle);
-}
-
-function makeChoice(choices) {
-	console.log(`DEBUG: choices ${choices}`)
-	// TODO: delete debug print statements
-	for (let i = 0; i < choiceBtnArr.length; i++) {
-		let currentId = `choice-${i+1}-btn`
-		if (event.currentTarget.id === currentId) {
-			console.log(`DEBUG: should be executing ${choices[i]}`)
-			choices[i]();
-		}
-	}
 }
 
 function resetEventListener(element) {
@@ -99,4 +161,35 @@ function showSummary(outcome) {
   rooms.summary.pStatus = outcome;
   rooms.summary.text = `Outcome: ${outcome} | Shards Collected (${shardCount}/4): ${shardList}`;
   changeScene(rooms.summary);
+}
+let score = 0;
+let sanity = 100;
+
+function updateScore(points) {
+  score += points;
+  const scoreDisplay = document.getElementById("score-display");
+  if (scoreDisplay) scoreDisplay.textContent = score;
+}
+
+function updateSanity(amount) {
+  sanity += amount;
+  if (sanity > 100) sanity = 100;
+  if (sanity < 0) sanity = 0;
+
+  const sanityDisplay = document.getElementById("sanity-display");
+  if (sanityDisplay) sanityDisplay.textContent = sanity;
+
+  const sanityBar = document.getElementById("sanity-bar");
+  if (sanityBar) sanityBar.value = sanity;
+}
+
+function playSound(soundFile) {
+  const sfx = new Audio(soundFile);
+  sfx.play().catch((err) => {
+    console.warn("Audio playback blocked or file missing:", err);
+  });
+}
+function playSound(soundPath) {
+  const sfx = new Audio(soundPath);
+  sfx.play().catch((err) => console.warn("Audio failed:", err));
 }

@@ -19,7 +19,7 @@ const rooms = {
 		title: "Summary here",
 		text: "Player stats",
 		pStatus: "Win/Lose",
-		branches: {}
+		branches: false
 	},
 	// TODO: Make title  move up from bottom to position and put by line
 	titleScreen: {
@@ -60,6 +60,7 @@ const rooms = {
 				]
 		}
 	},
+	//TODO: make sure this uses the new shard system
 	earnedShard: {
 		title: "You have discovered a shard!",
 		text: "The weird jagged little crystal floats and spins, and you can't help yourself. You reach out and grab it. Miraculously, you don't die.",
@@ -74,28 +75,138 @@ const rooms = {
 			shootAlbatross: ["Shoot it.",
 				function () {
 					sword = new Item("Fiendish Sword",
-						"The blade is light and sharp. Perfect for murding innocent birds, you freak.",
+						"The blade is light and sharp. Perfect for murdering innocent birds, you freak.",
 						"img\\fiendingSword.png"
 					);
 					player.inventory.addItem(sword);
+					changeScene(rooms.eyeFork);
+                    console.log("shot albatross");
 				}
 			],
 			feedAlbatross: ["Feed it.",
 				function () {
 					player.numShards++;
-					changeScene(earnedShard);
+					changeScene(rooms.earnedShard);
 					setTimeout(changeScene, 3000, rooms.chanceToGoBack);
+                    console.log("fed albatross");
 				}
 			]
 		},
 	},
+	eyeFork: {
+		title: "A Fork in the Road",
+		text: "The corridor comes to abrupt end and you are forced to make a choice. Both seem equally dismal.",
+		pStatus: "Wishing for a compass",
+		branches: {
+			left: ["Go left.", function () {
+				changeScene(rooms.eyePodium);
+				collectShard("Lectern Shard");
+			}],
+			right: ["Go right.", function () {
+				changeScene(rooms.consumedByGnosticator);
+			}],
+		},
+	},
+	eyePodium: {
+		title: "Cavern of the Lectern",
+		text: "You enter a large room, dark and empty. The sole source of illumination is a sputtering torch mounted to an ornate podium. A tattered tome lies beneath the torch light.",
+		pStatus: "",
+		branches: {
+			0: ["Inspect the book.", function () {
+				changeScene(rooms.eyeInspectBook);
+                const countdownLength = 10;
+                const timerEl = createTimerEl(countdownLength);
+                timerEl.display = "flex";
+                playerStatusEl.appendChild(timerEl);
+                let timer = setInterval(function () {
+                    timerEl.textContent = parseInt(timerEl.textContent) - 1;
+                    if (+timerEl.textContent == 0) {
+                        clearInterval(timer);
+                        // changeScene();
+						try {
+							submitKnowledgeBtn.remove();
+							inputE.remove();
+							showSummary("Lose - You Failed to Satisfy the Tome");
+						} catch (err) {
+							showSummary("Lose - You Failed to Satisfy the Tome");
+						}
+
+                    }
+                }, 1050);
+			}],
+		}
+	},
+	eyeInspectBook: {
+		title: "Contribute or perish",
+		text: ["An elegeant fountain pens float down from the gloom, accompanied by a horrid groaning",
+            "The torch flares up, enough to reveal the walls. It doesn't take long to realize ",
+            "that they're closing enough. A voice threatens to shatter your skull:",
+            "'What pleasure I take in hubris such as yours. Justify yourself, prove yourself worthy of the privilege of beholding my tome. The only way to stop the walls is to contribute to the knowledge of the realm.'"],
+		pStatus: "Cowering",
+		branches: {
+			// REQUIREMENT X, Y (user text input, text input validation)
+			0: ["Enter Knowledge", function () {
+				let thisButton = choiceBtnArr[0];
+				thisButton.remove();
+				let buttonDiv = document.getElementById("button-group");
+				if (document.getElementById("knowledge-input") === null) {
+					let inputE = document.createElement("input");
+					let submitKnowledgeBtn = document.createElement("button");
+					submitKnowledgeBtn.textContent = "Enter Knowledge";
+					submitKnowledgeBtn.addEventListener("click", function () {
+						if (/\w\W\w/.test(inputE.value)) {
+							changeScene(rooms.passedKnowledgeTest);
+						} else {
+							changeScene(rooms.failedKnowledgeTest);
+						}
+						submitKnowledgeBtn.remove();
+						inputE.remove();
+					});
+					inputE.id = "knowledge-input";
+					buttonDiv.appendChild(inputE);
+					buttonDiv.appendChild(submitKnowledgeBtn);
+				}
+			}]
+		}
+    },
+	passedKnowledgeTest: {
+		title: "Knowledge Accepted",
+		text: "As a reward for your valuable contribution, you have been made Monarch.",
+		pStatus: "Feeling regal",
+		branches: {
+			end: [
+			"The end.",
+			() => {
+			  showSummary("Lose - System Wiped");
+			}
+		  ],
+		},
+	},
+	failedKnowledgeTest: {
+		title: "Invalid Knowledge",
+		text: "Despite your efforts, your knowledge was not accepted. The book snaps shut, devouring you.",
+		pStatus: "Eaten.",
+		branches: {
+			b: [ "The end.",
+			() => {
+			  showSummary("Lose - Consumed by the Gnosticator");
+			}
+		  ],
+		}
+	},
 	martimeWanderers: {
-		title: "The Brotherhood of Maritime Wanderers",
+		title: "The Circle of Maritime Wanderers",
 		text: "Welcome! As a reward for your mercy, we have extended an invitation to you. Will you join our society?",
 		pStatus: "Feeling appreciated, for once.",
 		branches: {
-			join: [],
-			dontJont: []
+			join: ["Join the circle", function () {
+				collectShard("Maritime Shard");
+			}],
+			dontJont: ["Refuse", function () {
+				if (player.inventory.contains(sword)) { //TODO: implement
+                    changeScene({text: "you don't have a sword"});
+                }
+			}]
 		}
 	},
 	qmStart: {
@@ -111,6 +222,7 @@ const rooms = {
     	text: "You find yourself in a dark hallway. Shadows stretch along the damp stone walls, and a faint, rhythmic throbbing echoes from somewhere ahead.",
     	pStatus: "Uneasy",
     	sanityChange: -5,
+		sound: "audio/creak.mp3", 
     	branches: {
       	keepWalking: [
         	"Keep walking",
@@ -195,10 +307,12 @@ const rooms = {
     text: "You focus on the faint murmurs. The voices guide you to a hidden door etched seamlessly into the stone wall, pulsing with energy.",
     pStatus: "Intrigued",
     sanityChange: -5,
+	sound: "audio/whispers.mp3",
     branches: {
       enterDoor: [
         "Enter the door",
         () => {
+		  playSound("audio/whispers.mp3");
           collectShard("Skull Shard");
           changeScene(rooms.skullDoor);
         }
@@ -314,5 +428,13 @@ const rooms = {
 				changeScene(rooms.backToChamber);
 			}]
 		}
-	}
+	},
+    // Delete this maybe.
+    youDied: {
+        title: "You Died!",
+        text: "It was a good try, but I'm sorry you have so little to show for it.",
+        pStatus: "Dead",
+        branches: {
+        }
+    },
 }
