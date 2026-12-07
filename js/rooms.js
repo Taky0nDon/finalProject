@@ -34,18 +34,13 @@ const rooms = {
 		pStatus: "Curious",
 		branches: {
 			yes: ["Yes", function () {changeScene(rooms.y0);}],
-			no: ["No", computerExplodes]
+			no: ["No", function () {
+					changeScene(rooms.n0);
+					choiceBtnArr[0].style.display = "flex";
+					choiceBtnArr[0].textContent = "Start Over";
+					choiceBtnArr[0].addEventListener("click", backToTitle);
+			}]
 		}
-	},
-	y0: {
-		title: "The Chamber of Choice",
-		text: [
-			"Your webcam turns on and you stare at your own confused face. But something isn't right. Things are changing. The bare walls of your meager dwelling transform into massive stone blocks."
-		],
-		pStatus: "Alarmed",
-		branches: {
-			...symbols
-		},
 	},
 	n0: {
 		title: "Did you think this was a game?",
@@ -59,6 +54,16 @@ const rooms = {
 					}
 				]
 		}
+	},
+	y0: {
+		title: "The Chamber of Choice",
+		text: [
+			"Your webcam turns on and you stare at your own confused face. But something isn't right. Things are changing. The bare walls of your meager dwelling transform into massive stone blocks."
+		],
+		pStatus: "Alarmed",
+		branches: {
+			...symbols
+		},
 	},
 	//TODO: make sure this uses the new shard system
 	earnedShard: {
@@ -80,6 +85,9 @@ const rooms = {
 					);
 					player.inventory.addItem(sword);
 					changeScene(rooms.eyeFork);
+					var timerId = setTimeout(function () {
+
+					}, 3000);
                     console.log("shot albatross");
 				}
 			],
@@ -93,16 +101,42 @@ const rooms = {
 			]
 		},
 	},
+	chanceToGoBack: {
+		title: "Proceed?",
+		text: "Along with the shard you've just earned comes an opportunity. Do you wish to return to your normal, mundane, somewhat sad life? Or will you stick it out and see what else this strange place has in store for you?",
+		pStatus: "Optimistic",
+		branches: {
+			goOn: ["Go on.", function () {
+				changeScene(rooms.eyePodium);
+			}],
+			goBack: ["Go back.", function () {
+				showSummary("Draw - You get your old life back. Whether that is a good thing is up to you.");
+			}]
+		}
+	},
+	timeOut: {
+		title: "Patience is a Virtue",
+		text: "Your noble commitment to deliberation has been rewarded. What you thought was a fork changes before your eyes into a single door.",
+		pStatus: "Satisfied",
+		branches: {
+			enter: ["Open the Door", function () {
+				//TODO: WHAT HAPPENS?
+				showSummary("Win - You're out of the dungeon.");
+			}]
+		}
+	},
 	eyeFork: {
 		title: "A Fork in the Road",
 		text: "The corridor comes to abrupt end and you are forced to make a choice. Both seem equally dismal.",
 		pStatus: "Wishing for a compass",
 		branches: {
 			left: ["Go left.", function () {
+				clearTimeout(timeId);
 				changeScene(rooms.eyePodium);
 				collectShard("Lectern Shard");
 			}],
 			right: ["Go right.", function () {
+				clearTimeout(timeId);
 				changeScene(rooms.consumedByGnosticator);
 			}],
 		},
