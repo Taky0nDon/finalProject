@@ -56,19 +56,6 @@ loadBtn.addEventListener("click", function (event) {
         loadGameState(player);
     }
     catch (error) {
-        let errBox = document.createElement("dialog")
-        let errP = document.createElement("p")
-        let errText = document.createTextNode("You cannot load without saving first.");
-        let closeBtn = document.createElement("button")
-        closeBtn.textContent = "OK";
-        errP.appendChild(errText);
-        errBox.appendChild(errP);
-        errBox.appendChild(closeBtn);    
-        storyContainer.append(errBox);
-        errBox.showModal();
-        closeBtn.addEventListener("click", function () {
-            errBox.close();
-        });
         changeScene(room[0]);
     }
 
