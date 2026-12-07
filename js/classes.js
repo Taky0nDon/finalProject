@@ -19,6 +19,7 @@ class Player {
 		this.numShards = 0;
 		this.pathsTaken = [];
 		this.cracked = 0;
+        this.currentRoom = null;
 	}
 }
 

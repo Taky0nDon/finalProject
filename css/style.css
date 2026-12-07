@@ -15,6 +15,23 @@ body {
   padding: 20px;
 }
 
+# container {
+    display: flex;
+    flex-direction: column;
+  width: 100%;
+  max-width: 650px;
+  padding: 30px;
+}
+
+#save-load-container {
+    display: flex;
+}
+
+#save-load-button-group {
+  display: flex;
+  align-content: space-between;
+  gap: 12px;
+}
 
 #game-container {
   background-color: #12161c;
@@ -22,6 +39,7 @@ body {
   box-shadow: 0 0 20px rgba(0, 255, 170, 0.08);
   border-radius: 6px;
   width: 100%;
+  min-width: 650px;
   max-width: 650px;
   padding: 30px;
 }
@@ -78,6 +96,8 @@ body {
 }
 
 #player-status {
+  display: flex;
+  justify-content: space-between;
   font-size: 0.85rem;
   color: #ff5964;
   margin-bottom: 20px;
