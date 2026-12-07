@@ -97,34 +97,20 @@ function startGame() {
 	setTimeout(changeScene, 2000, rooms[0]);
 }
 
-// Change DOM content based on player choices
-function changeScene(newRoom) {
-    console.log(`DEBUG: ROOM: ${newRoom}`);
-    // Store current room in global variable.
-    // This is necessary for handling the alert caused by attempting to load
-    // without saving first.
-    // Remove buttons from DOM 
-    choiceBtnArr.forEach(function (btn) {btn.remove();});
-    // Reset button array
-    choiceBtnArr = [];
-    // Create array which will hold the functions to be used as event handlers
-	const choices = [];
-    // For rooms with a lot of text, the text will be stored as an array of strings
-    // This is the index of the currently displayed string.
+// instead of separate arguments for btn text and branches bool, pass obj?
+function changeScene(room) {
+	if (room.sound) {
+  playSound(room.sound);}
 	let longTextIdx = 0;
 
-    // Update title, text, and status
-	sceneTitleEl.textContent = newRoom.title;
-	storyTextEl.textContent = newRoom.longText ? newRoom.text[longTextIdx++] : newRoom.text;
-	playerStatusEl.textContent = newRoom.pStatus;
-
-    showChoices(newRoom.branches, choices, choiceBtnArr);
-
-    // Only runs if room has a longText field
-	if (newRoom.longText !== undefined) {
-        // Hide buttons until all text has been shown.
-        hideChoiceButtons(choiceBtnArr);
-        // Creates element prompting player to hit space for more text
+ if (room.sanityChange !== undefined) {
+    updateSanity(room.sanityChange);
+  }
+function playSound(soundPath) {
+  const sfx = new Audio(soundPath);
+  sfx.play().catch((err) => console.warn("Audio failed:", err));
+}
+	if (room.longText) {
 		let promptMoreText = document.createElement("span");
 		promptMoreText.textContent = "Press SPACE to continue";
 		storyContainer.appendChild(promptMoreText);
