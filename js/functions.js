@@ -1,3 +1,8 @@
+function playSound(soundPath) {
+  const sfx = new Audio(soundPath);
+  sfx.play().catch((err) => console.warn("Audio failed:", err));
+}
+
 function saveGameState(player) {
     let stateToSave = JSON.stringify(player);
     localStorage.setItem("state", stateToSave);

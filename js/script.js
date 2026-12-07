@@ -98,18 +98,11 @@ function startGame() {
 }
 
 // TODO: Move to js/functions.js
-function playSound(soundPath) {
-  const sfx = new Audio(soundPath);
-  sfx.play().catch((err) => console.warn("Audio failed:", err));
-}
 // Change DOM content based on player choices
 function changeScene(room) {
 	console.log(`DEBUG: rendering ${JSON.stringify(room, null, 2)}`);
-    // Store current room in global variable.
-    // This is necessary for handling the alert caused by attempting to load
-    // without saving first.
-    // Remove buttons from DOM 
 	if (room.sound) {playSound(room.sound);}
+    // Remove buttons from DOM 
     choiceBtnArr.forEach(function (btn) {btn.remove();});
     // Reset button array
     choiceBtnArr = [];
@@ -163,7 +156,7 @@ function changeScene(room) {
 	choiceBtnArr.forEach(function getChoice(el) {
 		el.addEventListener("click", (event) => {
 			makeChoice(choices);
-		});
+	});
 	})
     
 }
