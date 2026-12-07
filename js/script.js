@@ -97,20 +97,24 @@ function startGame() {
 	setTimeout(changeScene, 2000, rooms[0]);
 }
 
-// instead of separate arguments for btn text and branches bool, pass obj?
-function changeScene(room) {
-	if (room.sound) {
-  playSound(room.sound);}
-	let longTextIdx = 0;
-
- if (room.sanityChange !== undefined) {
-    updateSanity(room.sanityChange);
-  }
+// TODO: Move to js/functions.js
 function playSound(soundPath) {
   const sfx = new Audio(soundPath);
   sfx.play().catch((err) => console.warn("Audio failed:", err));
 }
+// instead of separate arguments for btn text and branches bool, pass obj?
+function changeScene(room) {
+	console.log(`DEBUG: rendering ${JSON.stringify(room, null, 2)}`);
+	if (room.sound) {playSound(room.sound);}
+
+ if (room.sanityChange !== undefined) {
+    updateSanity(room.sanityChange);
+  }
+
+	sceneTitleEl.textContent = room.title;
+	playerStatusEl.textContent = room.pStatus;
 	if (room.longText) {
+		let longTextIdx = 0;
 		let promptMoreText = document.createElement("span");
 		promptMoreText.textContent = "Press SPACE to continue";
 		storyContainer.appendChild(promptMoreText);
@@ -121,9 +125,9 @@ function playSound(soundPath) {
                 // Do nothing if any key other than SPACE is pressed
 				if (event.key !== " ") return;
                 // Update story text element
-				storyTextEl.textContent = newRoom.text[longTextIdx++];
+				storyTextEl.textContent = room.text[longTextIdx++];
                 // Remove prompt once the final string is reached
-				if (longTextIdx >= newRoom.text.length) {
+				if (longTextIdx >= room.text.length) {
 					promptMoreText.remove();
 					document.removeEventListener("keydown", continueText);
                     // Show buttons now that text is finished
@@ -131,9 +135,11 @@ function playSound(soundPath) {
 				}
 			}
 		);
+	} else {
+		storyTextEl.textContent = room.text;
 	}
 
-	addToHistory(storyContainer, newRoom);
+	addToHistory(storyContainer, room);
 	// Add event listeners to the buttons so we know how to proceed
 	
 	choiceBtnArr.forEach(function getChoice(el) {
@@ -142,6 +148,5 @@ function playSound(soundPath) {
 		});
 	})
     
-    room[0] = newRoom;
 }
 
