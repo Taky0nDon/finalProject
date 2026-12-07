@@ -1,3 +1,24 @@
+function loadError() {
+        let errBox = document.createElement("dialog")
+        let errP = document.createElement("p")
+        let errText = document.createTextNode("You cannot load without saving first.");
+        let closeBtn = document.createElement("button")
+        closeBtn.textContent = "OK";
+        errP.appendChild(errText);
+        errBox.appendChild(errP);
+        errBox.appendChild(closeBtn);    
+        storyContainer.append(errBox);
+        errBox.showModal();
+        closeBtn.addEventListener("click", function () {
+            errBox.close();
+        });
+}
+
+function playSound(soundPath) {
+  const sfx = new Audio(soundPath);
+  sfx.play().catch((err) => console.warn("Audio failed:", err));
+}
+
 function saveGameState(player) {
     let stateToSave = JSON.stringify(player);
     localStorage.setItem("state", stateToSave);
