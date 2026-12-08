@@ -1,15 +1,15 @@
 let symbols = {
 			eye: ["Glowing eye",
-				() => changeScene(rooms.eyeStart)
+				() => changeScene(rooms.eyeStart), "img/eye.png"
 			],
 			questionMark: ["Shimmering question mark",
-				() => changeScene(rooms.qmStart)
+				() => changeScene(rooms.qmStart), "img/question-mark.png"
 			],
 			skull: ["Throbbing Skull",
-				() => changeScene(rooms.skullStart)
+				() => changeScene(rooms.skullStart), "img/skull.png"
 			],
 			spiral: ["Spinning spiral",
-				() => changeScene(rooms.spiralStart)
+				() => changeScene(rooms.spiralStart), "img/spiral.png"
 			],
 	
 }
@@ -76,7 +76,7 @@ const rooms = {
 				function () {
 					sword = new Item("Fiendish Sword",
 						"The blade is light and sharp. Perfect for murdering innocent birds, you freak.",
-						"img\\fiendingSword.png"
+						"img/fiendishSword.png"
 					);
 					player.inventory.addItem(sword);
 					changeScene(rooms.eyeFork);
@@ -219,6 +219,8 @@ const rooms = {
 
 	skullStart: {
     	title: "The Dark Hallway",
+		imgUrl: "img/dark-hallway.png",
+        hoverText: "Shadows stretch across the damp stone dungeon hallway.",
     	text: "You find yourself in a dark hallway. Shadows stretch along the damp stone walls, and a faint, rhythmic throbbing echoes from somewhere ahead.",
     	pStatus: "Uneasy",
     	sanityChange: -5,
@@ -248,6 +250,8 @@ const rooms = {
   },
   skullWalk: {
     title: "The Bone Relic",
+	imgUrl: "img/glowing-skull.png",
+    hoverText: "A pale light glows from the sockets of an ancient skull.",
     text: "You spot a skull lying on the ground in the middle of the corridor. Its empty sockets faintly glow with a pale, unnatural light.",
     pStatus: "Cautious",
     sanityChange: -5,
@@ -304,6 +308,8 @@ const rooms = {
   },
   skullListen: {
     title: "The Hidden Door",
+	imgUrl: "img/closed-door.png",
+    hoverText: "A heavy stone dungeon door etched seamlessly into the wall.",
     text: "You focus on the faint murmurs. The voices guide you to a hidden door etched seamlessly into the stone wall, pulsing with energy.",
     pStatus: "Intrigued",
     sanityChange: -5,
@@ -321,6 +327,8 @@ const rooms = {
   },
   skullDoor: {
     title: "Shard Acquired",
+	imgUrl: "img/open-door.png",
+    hoverText: "The dungeon door swings open, revealing a glowing green crystal shard.",
     text: "As you step through the hidden door, a jagged Skull Shard materializes in your hand before the room dissolves back into the main chamber.",
     pStatus: "Empowered",
     sanityChange: 10,

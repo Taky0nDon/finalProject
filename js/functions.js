@@ -33,29 +33,40 @@ function loadGameState(player) {
 }
 
 function showChoices(branches, choicesArray, choiceBtnArr) {
-	if (branches) {
-		for (let branch in branches){
-			console.log(Object.keys(branches[branch]));
-			console.log(Object.values(branches[branch]));
-			if (!branches.hasOwnProperty(branch)) continue;
-			let fn = branches[branch][1]
-			console.log(`DEBUG: Putting function ${fn} in choices arr`);
-			choicesArray.push(fn);
-			newButton = document.createElement("button");
-			newButton.type = "button"
-			newButton.id = `choice-${choicesArray.length}-btn`;
-			newButton.class = "choice-btn";
-			newButton.innerText = branches[branch][0];
-			choiceBtnArr.push(newButton);
-			document.getElementById("button-group").appendChild(newButton);
-		}
+    if (branches) {
+        for (let branch in branches) {
+            if (!branches.hasOwnProperty(branch)) continue;
+            let fn = branches[branch][1];
+            choicesArray.push(fn);
 
-		choiceBtnArr.forEach(function getChoice(el, idx) {
-			console.log(`DEBUG: ${idx}`);
-			el.addEventListener("click", choicesArray[idx]);
-		})
-	}
+            let newButton = document.createElement("button");
+            newButton.type = "button";
+            newButton.id = `choice-${choicesArray.length}-btn`;
+            newButton.className = "choice-btn";
+
+            // If a 3rd item (image path) exists, add an icon + text
+            if (branches[branch][2]) {
+                let icon = document.createElement("img");
+                icon.src = branches[branch][2];
+                icon.alt = branches[branch][0];
+                icon.title = branches[branch][0];
+                icon.className = "choice-icon";
+                newButton.appendChild(icon);
+                newButton.appendChild(document.createTextNode(" " + branches[branch][0]));
+            } else {
+                newButton.innerText = branches[branch][0];
+            }
+
+            choiceBtnArr.push(newButton);
+            document.getElementById("button-group").appendChild(newButton);
+        }
+
+        choiceBtnArr.forEach(function getChoice(el, idx) {
+            el.addEventListener("click", choicesArray[idx]);
+        });
+    }
 }
+
 
 function makeChoice(choices) {
 	console.log(`DEBUG: choices ${choices}`)
@@ -136,16 +147,37 @@ function updateSymbols(symbolToRemove) {
 let collectedShards = [];
 
 function updateInventoryUI() {
-  const countEl = document.getElementById("shard-count");
-  const shardListEl = document.getElementById("inventory-list-shards");
-	const itemListEl = document.getElementById("inventory-list-items");	
+    const countEl = document.getElementById("shard-count");
+    const shardListEl = document.getElementById("inventory-list-shards");
+    const itemListEl = document.getElementById("inventory-list-items");
 
-  if (countEl && shardListEl) {
-    countEl.textContent = collectedShards.length;
-    shardListEl.textContent = collectedShards.length > 0 ? collectedShards.join(", ") : "None";
-		itemListEl.textContent = player.inventory.contents.length > 0 ? player.inventory.list.join(", ") : "None";
-  }
+    if (countEl && shardListEl) {
+        countEl.textContent = collectedShards.length;
+
+       
+        if (collectedShards.length > 0) {
+            shardListEl.innerHTML = collectedShards.map(shard => `
+                <span class="inv-entry">
+                    <img src="img/green-shard.png" alt="${shard}" title="${shard}"> ${shard}
+                </span>
+            `).join(", ");
+        } else {
+            shardListEl.textContent = "None";
+        }
+
+        
+        if (player.inventory.contents.length > 0) {
+            itemListEl.innerHTML = player.inventory.contents.map(item => `
+                <span class="inv-entry">
+                    <img src="${item.imgsrc}" alt="${item.name}" title="${item.description || item.name}"> ${item.name}
+                </span>
+            `).join(", ");
+        } else {
+            itemListEl.textContent = "None";
+        }
+    }
 }
+
 
 function collectShard(shardName) {
   if (!collectedShards.includes(shardName)) {
