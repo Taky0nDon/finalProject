@@ -214,7 +214,10 @@ function showSummary(outcome) {
   changeScene(rooms.summary);
 	let container = document.getElementById("game-container");
 	for (entry of player.history) {
-		container.appendChild(entry[0]);
+		try {
+			container.appendChild(entry);
+		} catch (err) {
+		}
 	}
 }
 
