@@ -4,4 +4,5 @@ pack.json
 package.json
 package-lock.json
 .gitignore
+js/old_script.js
 

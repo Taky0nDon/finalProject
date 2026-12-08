@@ -1,3 +1,4 @@
+// REQUIREMENT E
 class RoomManager {
 	constructor(symbols) {
 		this.symbols = symbols;
@@ -18,7 +19,7 @@ class Player {
 		this.inventory = new Inventory();
 		this.numShards = 0;
 		this.pathsTaken = [];
-		this.cracked = 0;
+		this.sanity = 100;
         this.currentRoom = null;
 	}
 }
@@ -32,6 +33,9 @@ class Inventory {
 		this.contents.push(item);
 		this.list.push(item.name);
 		updateInventoryUI();
+	}
+	contains(item) {
+		return this.list.includes(item.name);
 	}
 }
 

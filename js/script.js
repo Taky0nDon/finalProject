@@ -1,6 +1,7 @@
 // Game loop won't start until all scripts and other assets are loaded.
 window.addEventListener('load', function () {
 	// If cookie doesn't exist that means form still has to be filled out
+	// REQUIREMENT H (cookies)
 	if (!document.cookie) return;
 	let cookies = document.cookie.split("; ");
 	console.log(`DEBUG: ${cookies}`);
@@ -19,6 +20,7 @@ window.addEventListener('load', function () {
 	startGame();
 });
 
+
 // Hide choice buttons until form is completed.
 let choiceBtnArr = Array.from(document.getElementsByClassName("choice-btn"));
 hideChoiceButtons(choiceBtnArr);
@@ -29,11 +31,13 @@ const playerStatusId = "player-status";
 const formId = "player-form";
 
 // get Element objects
+// REQUIREMENT A
 const startBtnEl = document.getElementById("start-btn")
 const storyContainer = document.getElementById("story-container")
 const sceneTitleEl = document.getElementById(sceneTitleId);
 const storyTextEl = document.getElementById(storyTextId);
 const playerStatusEl = document.getElementById(playerStatusId);
+const sanityMeterEl = document.getElementById("sanity");
 const formEl = document.forms[0];
 const saveBtn = document.getElementById("save-btn");
 const loadBtn = document.getElementById("load-btn");
@@ -76,6 +80,7 @@ startBtnEl.addEventListener("click", function (event) {
 
 function startGame() {
 	// Hide form
+	// REQUIREMENT L (modify style)
 	formEl.style.display = "none";
 	// Show choice buttons
 	choiceBtnArr.forEach(function (el) {el.style.display = "flex";});
@@ -90,6 +95,7 @@ function startGame() {
 function changeScene(room) {
 	console.log(`DEBUG: rendering ${JSON.stringify(room, null, 2)}`);
 	const roomImgEl = document.getElementById("room-img");
+	// REQUIREMENT K
 if (room.imgUrl) {
     roomImgEl.src = room.imgUrl;
     roomImgEl.title = room.hoverText || room.title || "";
@@ -110,13 +116,16 @@ if (room.imgUrl) {
     // This is the index of the currently displayed string.
 	let longTextIdx = 0;
 
- if (room.sanityChange !== undefined) {
-    updateSanity(room.sanityChange);
+// REQUIREMENT O (track sanity)
+ if (room.sanityChanged) {
+    updateSanity(room.sanityChanged, player);
   }
     // Update title, text, and status
+	// REQUIREMENT J
 	sceneTitleEl.textContent = room.title;
-	playerStatusEl.textContent = room.pStatus;
+	playerStatusEl.textContent = `Sanity: ${player.sanity}`;
 
+	// Add event listeners to the buttons so we know how to proceed
     showChoices(room.branches, choices, choiceBtnArr);
 
     // Only runs if room has a longText field
@@ -125,23 +134,40 @@ if (room.imgUrl) {
         hideChoiceButtons(choiceBtnArr);
         // Creates element prompting player to hit space for more text
 		let promptMoreText = document.createElement("span");
-		promptMoreText.textContent = "Press SPACE to continue";
-		storyContainer.appendChild(promptMoreText);
+		promptMoreText.id = "next-text";
+		// REQUIREMENT D
+		promptMoreText.textContent = "Press SPACE or CLICK HERE to continue";
+		if (document.getElementById("next-text") === null) {
+			storyContainer.appendChild(promptMoreText);
+		}
 
+		function getMoreText() {
+			// Update story text element
+			storyTextEl.textContent = room.text[longTextIdx++];
+			// Remove prompt once the final string is reached
+			if (longTextIdx >= room.text.length) {
+				promptMoreText.remove();
+				// Show buttons now that text is finished
+				showChoiceButtons(choiceBtnArr);
+				return true;
+			} else {
+				return false;
+			}
+		}
         // Add event listener to show next string
+		promptMoreText.addEventListener("click", function (event) {
+			getMoreText();
+		});
+		// REQUIREMENT I (event listeners)
+		// REQUIREMENT W (keyboard input)
+		// REQUIREMENT R (keydown event)
 		document.addEventListener("keydown",
 			function continueText(event) {
                 // Do nothing if any key other than SPACE is pressed
 				if (event.key !== " ") return;
-                // Update story text element
-				storyTextEl.textContent = room.text[longTextIdx++];
-                // Remove prompt once the final string is reached
-				if (longTextIdx >= room.text.length) {
-					promptMoreText.remove();
-					document.removeEventListener("keydown", continueText);
-                    // Show buttons now that text is finished
-                    showChoiceButtons(choiceBtnArr);
-				}
+				// REQUIREMENT U (state flag)
+				let finished = getMoreText();
+				if (finished) document.removeEventListener("keydown", continueText);
 			}
 		);
 	} else {
@@ -149,13 +175,6 @@ if (room.imgUrl) {
 	}
 
 	addToHistory(storyContainer, room);
-	// Add event listeners to the buttons so we know how to proceed
 	
-	choiceBtnArr.forEach(function getChoice(el) {
-		el.addEventListener("click", (event) => {
-			makeChoice(choices);
-	});
-	})
-    
 }
 
