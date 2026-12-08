@@ -69,7 +69,6 @@ const rooms = {
 			...symbols
 		},
 	},
-	//TODO: make sure this uses the new shard system
 	earnedShard: {
 		title: "You have discovered a shard!",
 		text: "The weird jagged little crystal floats and spins, and you can't help yourself. You reach out and grab it. Miraculously, you don't die.",
@@ -155,6 +154,7 @@ const rooms = {
                 playerStatusEl.appendChild(timerEl);
 				// REQUIREMENT T (use setInterval)
                 bookTimer = setInterval(function () {
+					let hasSword = player.inventory.contains(sword);
                     timerEl.textContent = parseInt(timerEl.textContent) - 1;
                     if (+timerEl.textContent == 0) {
                         clearInterval(bookTimer);
@@ -163,9 +163,11 @@ const rooms = {
 						try {
 							submitKnowledgeBtn.remove();
 							inputE.remove();
-							showSummary("Lose - You Failed to Satisfy the Tome");
+							if (!hasSword)
+								showSummary("Lose - You Failed to Satisfy the Tome");
 						} catch (err) {
-							showSummary("Lose - You Failed to Satisfy the Tome");
+							if (!hasSword)
+								showSummary("Lose - You Failed to Satisfy the Tome");
 						}
 
                     }
@@ -214,7 +216,7 @@ const rooms = {
 		text: "Before you even realize what you're doing, you plunge your sword into the ravenous book. You are momentarily blinded by a flash of light. Unfortunately, when you regain your right, what is before you is all too familiar.",
 		branches: {
 			0: ["OK", function () {
-				loopToStart();
+				loopToStart("eye");
 			}]
 		}
 	},
@@ -241,28 +243,29 @@ const rooms = {
 		  ],
 		}
 	},
-	martimeWanderers: {
+	qmStart: {
 		title: "The Circle of Maritime Wanderers",
-		text: "Welcome! As a reward for your mercy, we have extended an invitation to you. Will you join our society?",
+		text: "Welcome! As a reward for your curiosity, we have extended an invitation to you. Will you join our society of seaward sojourners?",
 		branches: {
 			join: ["Join the circle", function () {
 				collectShard("Maritime Shard");
+				loopToStart("questionMark");
 			}],
 			dontJont: ["Refuse", function () {
 				if (player.inventory.contains(sword)) {
+					changeScene(rooms.swordMaritime);
 				} else {
-                    changeScene({text: "you don't have a sword"});
+                    showSummary("Lose - Without your weapon, you were no match for the wanderers");
                 }
 			}]
 		}
 	},
-	qmStart: {
-		title: "",
-		text: "",
+	swordMaritime: {
+		title: "A Hard Fought Battle",
+		text: "Since you were no pushover, you were able to fight your way out of the circle with the sword.",
 		branches: {
-		},
+		}
 	},
-
 	skullStart: {
     	title: "The Dark Hallway",
 		imgUrl: "img/dark-hallway.png",

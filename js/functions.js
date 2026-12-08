@@ -1,6 +1,6 @@
 // REQUIREMENT B (functions)
-function loopToStart() {
-	updateSymbols("spiral");
+function loopToStart(symbol) {
+	updateSymbols(symbol);
 	changeScene(rooms.backToChamber);
 }
 
