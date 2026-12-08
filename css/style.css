@@ -4,6 +4,10 @@
   padding: 0;
 }
 
+#image-tooltip {
+	display: none;
+}
+
 body {
   background-color: #0b0d10;
   color: #d8e2dc;

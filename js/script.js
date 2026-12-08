@@ -39,6 +39,7 @@ const storyTextEl = document.getElementById(storyTextId);
 const playerStatusEl = document.getElementById(playerStatusId);
 const sanityMeterEl = document.getElementById("sanity");
 const formEl = document.forms[0];
+const imageTipEl = document.getElementById("image-tooltip");
 const saveBtn = document.getElementById("save-btn");
 const loadBtn = document.getElementById("load-btn");
 
@@ -97,9 +98,16 @@ function changeScene(room) {
 	const roomImgEl = document.getElementById("room-img");
 	// REQUIREMENT K
 if (room.imgUrl) {
+	roomImgEl.addEventListener("mouseover", function () {
+		imageTipEl.style.display = "flex";
+		imageTipEl.textContent= room.hoverText || room.title;
+	});
+	roomImgEl.addEventListener("mouseout", function () {
+		imageTipEl.style.display = "none";
+	});
     roomImgEl.src = room.imgUrl;
-    roomImgEl.title = room.hoverText || room.title || "";
-    roomImgEl.alt = room.hoverText || room.title || "Scene image";
+    roomImgEl.title = room.title || "";
+    roomImgEl.alt = "Scene image";
 } else {
     roomImgEl.src = "";
     roomImgEl.title = "";
