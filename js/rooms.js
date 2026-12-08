@@ -253,7 +253,7 @@ const rooms = {
 			}],
 			dontJont: ["Refuse", function () {
 				if (player.inventory.contains(sword)) {
-					changeScene(rooms.swordMaritime);
+					showSummary("Since you were no pushover, you were able to fight your way out of the circle with the sword.");
 				} else {
                     showSummary("Lose - Without your weapon, you were no match for the wanderers");
                 }
@@ -262,8 +262,9 @@ const rooms = {
 	},
 	swordMaritime: {
 		title: "A Hard Fought Battle",
-		text: "Since you were no pushover, you were able to fight your way out of the circle with the sword.",
+		text:"",
 		branches: {
+			0
 		}
 	},
 	skullStart: {
