@@ -43,31 +43,31 @@ Due to my too late realization that JSON.stringify does not preserve functions, 
 
 This is a list of the project's requirements and where they are located in the codebase.
 ```
-// REQUIREMENT A (Element references) js\script.js:34:
-// REQUIREMENT B (functions) js\functions.js:1:
-// REQUIREMENT C (conditional logic and loops) js\functions.js:88:
-// REQUIREMENT D (DOM element creation) js\script.js:147:
-// REQUIREMENT E (classes) js\classes.js:1:
-// REQUIREMENT F (JSON integration) js\functions.js:30:
-// REQUIREMENT G (Error handling) js\rooms.js:162:
-// REQUIREMENT H (cookies) js\script.js:4:
-// REQUIREMENT I (event listeners) js\script.js:170:
-// REQUIREMENT J (update textContent) js\script.js:133:
-// REQUIREMENT K (Change image src) js\script.js:99:
-// REQUIREMENT L (modify style) js\script.js:84:
-// REQUIREMENT M (branch based on variable) js\rooms.js:195:
-// REQUIREMENT N (add item to visible inventory) js\rooms.js:89:
-// REQUIREMENT O (track sanity) js\script.js:128:
-// REQUIREMENT P (append p elements to history) js\functions.js:106:
-// REQUIREMENT Q (play sound effect) js\functions.js:24:
-// REQUIREMENT R (keydown event) js\script.js:172:
-// REQUIREMENT S (Delay story beat with setTimeout) js\rooms.js:84:
-// REQUIREMENT T (use setInterval) js\rooms.js:156:
-// REQUIREMENT U (state flag) js\script.js:177:
-// REQUIREMENT V (Image hover) js\script.js:101:
-// REQUIREMENT W (keyboard input) js\script.js:171:
-// REQUIREMENT X (user text input) js\rooms.js:186:
-// REQUIREMENT Y (text input validation) js\rooms.js:191:
+// REQUIREMENT A (Element references)							js\script.js:34
+// REQUIREMENT B (functions)									js\functions.js:1
+// REQUIREMENT C (conditional logic and loops)					js\functions.js:88	
+// REQUIREMENT D (DOM element creation)							js\script.js:147		
+// REQUIREMENT E (classes)										js\classes.js:1
+// REQUIREMENT F (JSON integration)								js\functions.js:30	
+// REQUIREMENT G (Error handling)								js\rooms.js:162						
+// REQUIREMENT H (cookies)										js\script.js:4	
+// REQUIREMENT I (event listeners)								js\script.js:170		
+// REQUIREMENT J (update textContent)							js\script.js:133	
+// REQUIREMENT K (Change image src)								js\script.js:99	
+// REQUIREMENT L (modify style)									js\script.js:84	
+// REQUIREMENT M (branch based on variable)						js\rooms.js:197							
+// REQUIREMENT N (add item to visible inventory)				js\rooms.js:88					
+// REQUIREMENT O (track sanity)									js\script.js:128
+// REQUIREMENT P (append p elements to history)					js\functions.js:106	
+// REQUIREMENT Q (play sound effect)							js\functions.js:24	
+// REQUIREMENT R (keydown event)								js\script.js:172		
+// REQUIREMENT S (Delay story beat with setTimeout)				js\rooms.js:83					
+// REQUIREMENT T (use setInterval)								js\rooms.js:155				
+// REQUIREMENT U (state flag)									js\script.js:177				
+// REQUIREMENT V (Image hover)									js\script.js:101	
+// REQUIREMENT W (keyboard input)								js\script.js:171		
+// REQUIREMENT X (user text input)								js\rooms.js:188					
+// REQUIREMENT Y (text input validation)						js\rooms.js:193						
 ```
 
 ## Flowchart
