@@ -40,9 +40,12 @@ function loadGameState(player) {
 	try {
     changeScene(player.lastRoom);
 	} catch (err) {
+		if (stateToLoad === null) loadError();
+		else {
 		console.log("Unable to load saved game.");
 		console.log(`Saved state: ${localStorage.getItem("state")}`);
 		console.log("State could not be loaded.");
+		}
 	}
 }
 
@@ -209,6 +212,13 @@ function showSummary(outcome) {
   rooms.summary.pStatus = outcome;
   rooms.summary.text = `Outcome: ${outcome} | Shards Collected (${shardCount}/4): ${shardList}`;
   changeScene(rooms.summary);
+	let container = document.getElementById("game-container");
+	for (entry of player.history) {
+		try {
+			container.appendChild(entry);
+		} catch (err) {
+		}
+	}
 }
 
 let score = 0;

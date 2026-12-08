@@ -138,7 +138,7 @@ const rooms = {
 			right: ["Go right.", function () {
 					console.log(`DEBUG: timerID: ${rooms.timerID}`);
 				clearTimeout(rooms.timerId);
-				changeScene(rooms.consumedByGnosticator);
+				changeScene(rooms.failedKnowledgeTest);
 			}],
 		},
 	},
@@ -253,7 +253,7 @@ const rooms = {
 			}],
 			dontJont: ["Refuse", function () {
 				if (player.inventory.contains(sword)) {
-					changeScene(rooms.swordMaritime);
+					showSummary("Since you were no pushover, you were able to fight your way out of the circle with the sword.");
 				} else {
                     showSummary("Lose - Without your weapon, you were no match for the wanderers");
                 }
@@ -262,9 +262,10 @@ const rooms = {
 	},
 	swordMaritime: {
 		title: "A Hard Fought Battle",
-		text: "Since you were no pushover, you were able to fight your way out of the circle with the sword.",
-		branches: {
-		}
+		text:"",
+		// branches: {
+		// 	0
+		// }
 	},
 	skullStart: {
     	title: "The Dark Hallway",
