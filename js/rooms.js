@@ -263,9 +263,9 @@ const rooms = {
 	swordMaritime: {
 		title: "A Hard Fought Battle",
 		text:"",
-		branches: {
-			0
-		}
+		// branches: {
+		// 	0
+		// }
 	},
 	skullStart: {
     	title: "The Dark Hallway",
