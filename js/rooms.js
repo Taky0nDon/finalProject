@@ -138,7 +138,7 @@ const rooms = {
 			right: ["Go right.", function () {
 					console.log(`DEBUG: timerID: ${rooms.timerID}`);
 				clearTimeout(rooms.timerId);
-				changeScene(rooms.consumedByGnosticator);
+				changeScene(rooms.failedKnowledgeTest);
 			}],
 		},
 	},
