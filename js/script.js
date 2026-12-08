@@ -31,7 +31,7 @@ const playerStatusId = "player-status";
 const formId = "player-form";
 
 // get Element objects
-// REQUIREMENT A
+// REQUIREMENT A (Element references)
 const startBtnEl = document.getElementById("start-btn")
 const storyContainer = document.getElementById("story-container")
 const sceneTitleEl = document.getElementById(sceneTitleId);
@@ -96,8 +96,9 @@ function startGame() {
 function changeScene(room) {
 	console.log(`DEBUG: rendering ${JSON.stringify(room, null, 2)}`);
 	const roomImgEl = document.getElementById("room-img");
-	// REQUIREMENT K
+	// REQUIREMENT K (Change image src)
 if (room.imgUrl) {
+	// REQUIREMENT V (Image hover)
 	roomImgEl.addEventListener("mouseover", function () {
 		imageTipEl.style.display = "flex";
 		imageTipEl.textContent= room.hoverText || room.title;
@@ -129,7 +130,7 @@ if (room.imgUrl) {
     updateSanity(room.sanityChanged, player);
   }
     // Update title, text, and status
-	// REQUIREMENT J
+	// REQUIREMENT J (update textContent)
 	sceneTitleEl.textContent = room.title;
 	playerStatusEl.textContent = `Sanity: ${player.sanity}`;
 
@@ -143,7 +144,7 @@ if (room.imgUrl) {
         // Creates element prompting player to hit space for more text
 		let promptMoreText = document.createElement("span");
 		promptMoreText.id = "next-text";
-		// REQUIREMENT D
+		// REQUIREMENT D (DOM element creation)
 		promptMoreText.textContent = "Press SPACE or CLICK HERE to continue";
 		if (document.getElementById("next-text") === null) {
 			storyContainer.appendChild(promptMoreText);

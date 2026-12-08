@@ -159,7 +159,7 @@ const rooms = {
                     if (+timerEl.textContent == 0) {
                         clearInterval(bookTimer);
                         // changeScene();
-						// REQUIREMENT G
+						// REQUIREMENT G (Error handling)
 						try {
 							submitKnowledgeBtn.remove();
 							inputE.remove();

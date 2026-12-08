@@ -1,13 +1,4 @@
-// REQUIREMENT E
-class RoomManager {
-	constructor(symbols) {
-		this.symbols = symbols;
-	}
-
-	removeSymbol(symbol) {
-		this.symbols = this.symbols.filter((e) => e != symbol); 
-	}
-}
+// REQUIREMENT E (classes)
 
 class Player {
 	constructor(name,

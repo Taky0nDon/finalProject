@@ -1,4 +1,5 @@
 ﻿node_modules
+requirementLocations.txt
 flowchart.md
 pack.json
 package.json

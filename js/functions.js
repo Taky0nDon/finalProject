@@ -1,10 +1,10 @@
+// REQUIREMENT B (functions)
 function loopToStart() {
 	updateSymbols("spiral");
 	changeScene(rooms.backToChamber);
 }
 
 function loadError() {
-	// REQUIREMENT B
 	let errBox = document.createElement("dialog")
 	let errP = document.createElement("p")
 	let errText = document.createTextNode("You cannot load without saving first.");
@@ -27,7 +27,7 @@ function playSound(soundPath) {
 }
 
 function saveGameState(player) {
-	// REQUIREMENT F
+	// REQUIREMENT F (JSON integration)
     let stateToSave = JSON.stringify(player);
     localStorage.setItem("state", stateToSave);
 }
