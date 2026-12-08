@@ -1,7 +1,9 @@
 ﻿node_modules
+requirementLocations.txt
 flowchart.md
 pack.json
 package.json
 package-lock.json
 .gitignore
+js/old_script.js
 

@@ -1,25 +1,33 @@
+// REQUIREMENT B (functions)
+function loopToStart(symbol) {
+	updateSymbols(symbol);
+	changeScene(rooms.backToChamber);
+}
+
 function loadError() {
-        let errBox = document.createElement("dialog")
-        let errP = document.createElement("p")
-        let errText = document.createTextNode("You cannot load without saving first.");
-        let closeBtn = document.createElement("button")
-        closeBtn.textContent = "OK";
-        errP.appendChild(errText);
-        errBox.appendChild(errP);
-        errBox.appendChild(closeBtn);    
-        storyContainer.append(errBox);
-        errBox.showModal();
-        closeBtn.addEventListener("click", function () {
-            errBox.close();
-        });
+	let errBox = document.createElement("dialog")
+	let errP = document.createElement("p")
+	let errText = document.createTextNode("You cannot load without saving first.");
+	let closeBtn = document.createElement("button")
+	closeBtn.textContent = "OK";
+	errP.appendChild(errText);
+	errBox.appendChild(errP);
+	errBox.appendChild(closeBtn);    
+	storyContainer.append(errBox);
+	errBox.showModal();
+	closeBtn.addEventListener("click", function () {
+		errBox.close();
+	});
 }
 
 function playSound(soundPath) {
+	// REQUIREMENT Q (play sound effect)
   const sfx = new Audio(soundPath);
   sfx.play().catch((err) => console.warn("Audio failed:", err));
 }
 
 function saveGameState(player) {
+	// REQUIREMENT F (JSON integration)
     let stateToSave = JSON.stringify(player);
     localStorage.setItem("state", stateToSave);
 }
@@ -29,7 +37,13 @@ function loadGameState(player) {
     for (field in stateToLoad) {
         player[field] = stateToLoad[field];
     }
+	try {
     changeScene(player.lastRoom);
+	} catch (err) {
+		console.log("Unable to load saved game.");
+		console.log(`Saved state: ${localStorage.getItem("state")}`);
+		console.log("State could not be loaded.");
+	}
 }
 
 function showChoices(branches, choicesArray, choiceBtnArr) {
@@ -71,6 +85,7 @@ function showChoices(branches, choicesArray, choiceBtnArr) {
 function makeChoice(choices) {
 	console.log(`DEBUG: choices ${choices}`)
 	// TODO: delete debug print statements
+	// REQUIREMENT C (conditional logic and loops)
 	for (let i = 0; i < choiceBtnArr.length; i++) {
 		let currentId = `choice-${i+1}-btn`
 		if (event.currentTarget.id === currentId) {
@@ -88,6 +103,7 @@ function createTimerEl(seconds) {
 }
 
 function addToHistory(element, room) {
+	// REQUIREMENT P (append p elements to history)
 	// Add currently displayered story div and child nodes to history.
 	// Copy nodes and give them unique IDs before adding to history
 	let historyCopy = element.cloneNode(deep=true);
@@ -194,6 +210,7 @@ function showSummary(outcome) {
   rooms.summary.text = `Outcome: ${outcome} | Shards Collected (${shardCount}/4): ${shardList}`;
   changeScene(rooms.summary);
 }
+
 let score = 0;
 let sanity = 100;
 
@@ -203,25 +220,10 @@ function updateScore(points) {
   if (scoreDisplay) scoreDisplay.textContent = score;
 }
 
-function updateSanity(amount) {
-  sanity += amount;
-  if (sanity > 100) sanity = 100;
-  if (sanity < 0) sanity = 0;
-
-  const sanityDisplay = document.getElementById("sanity-display");
-  if (sanityDisplay) sanityDisplay.textContent = sanity;
-
-  const sanityBar = document.getElementById("sanity-bar");
-  if (sanityBar) sanityBar.value = sanity;
-}
-
-function playSound(soundFile) {
-  const sfx = new Audio(soundFile);
-  sfx.play().catch((err) => {
-    console.warn("Audio playback blocked or file missing:", err);
-  });
-}
-function playSound(soundPath) {
-  const sfx = new Audio(soundPath);
-  sfx.play().catch((err) => console.warn("Audio failed:", err));
+function updateSanity(amount, player) {
+	console.log(player);
+  console.log(player.sanity);
+  player.sanity += +amount;
+  if (player.sanity > 100) player.sanity = 100;
+  if (player.sanity < 1) player.sanity = 0;
 }
